@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TK Pertiwi Bojonegoro — Taman Kanak-kanak</title>
-<meta name="claude:search" content="Website profil Taman Kanak-kanak (TK) Pertiwi di Bojonegoro, Jawa Timur, dengan efek parallax dan tiga pilihan tema tampilan: Ceria Pelangi, Langit Senja, dan Elegan Profesional. Berisi tentang sekolah, program, kegiatan, fasilitas, pendaftaran, dan kontak. Mirip landing page sekolah PAUD/TK.">
+<meta name="claude:search" content="Website profil Taman Kanak-kanak (TK) Pertiwi di Bojonegoro, Jawa Timur, dengan efek parallax dan empat pilihan tema tampilan: Ceria Pelangi, Langit Senja, Elegan Profesional, dan Resmi Institusi, serta galeri foto sekolah. Berisi tentang sekolah, program, kegiatan, fasilitas, pendaftaran, dan kontak. Mirip landing page sekolah PAUD/TK.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Quicksand:wght@500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root,html[data-theme="pelangi"]{
  --ink:#1f3a3d;--muted:#5a7174;--teal:#127c78;--teal-d:#0b5552;--coral:#ff7a59;--coral-d:#d4553a;--sun:#ffc83d;
@@ -30,17 +30,37 @@ html[data-theme="elegan"]{
  --hero-bg:linear-gradient(#1b2a4a,#243760);--hero-ink:#fbf8f1;--hero-shadow:none;--hero-p-shadow:none;
  --hill1:#243760;--hill2:#2c4170;--sunc:#c9a24b;--pill-bg:rgba(255,255,255,.1);--pill-ink:#e8d3a0;--nav-ink:#fbf8f1;--nav-hover:rgba(255,255,255,.12);--hint:#e8d3a0;--foot:#0e1730;
  --p1:#c9a24b;--p2:#1b2a4a;--p3:#4a6aa8;--p4:#9a7a2e;--p5:#2c4170;--p6:#6f8fc6}
+html[data-theme="resmi"]{
+ --ink:#2b2b2b;--muted:#5f5a55;--teal:#7a1f2b;--teal-d:#4f121b;--coral:#7a1f2b;--coral-d:transparent;--sun:#c9a24b;
+ --cream:#fbfaf7;--card:#fff;--mint:#efe9df;--r:4px;--pill:3px;--eyebrow:#7a1f2b;
+ --fh:'Merriweather',serif;--fb:'Inter',system-ui,sans-serif;
+ --hero-bg:linear-gradient(#f8f6f1,#ece6da);--hero-ink:#3a1219;--hero-shadow:none;--hero-p-shadow:none;
+ --hill1:#e3dccd;--hill2:#d8cfbd;--sunc:#c9a24b;--pill-bg:rgba(122,31,43,.08);--pill-ink:#7a1f2b;--nav-ink:#3a1219;--nav-hover:rgba(122,31,43,.08);--hint:#4f121b;--foot:#2b0a10;
+ --p1:#7a1f2b;--p2:#4f121b;--p3:#c9a24b;--p4:#8a8178;--p5:#a34a55;--p6:#5b5550}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
 body{font-family:var(--fb);color:var(--ink);background:var(--cream);line-height:1.65;overflow-x:hidden;transition:background .4s,color .4s}
 h1,h2,h3{font-family:var(--fh);line-height:1.15;font-weight:600}
 a{color:inherit}
 .t{display:none}
-html[data-theme="pelangi"] .t.pelangi,html[data-theme="senja"] .t.senja,html[data-theme="elegan"] .t.elegan{display:block}
+html[data-theme="pelangi"] .t.pelangi,html[data-theme="senja"] .t.senja,html[data-theme="elegan"] .t.elegan,html[data-theme="resmi"] .t.resmi{display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><symbol id="sch" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice">
+<rect width="600" height="440" fill="#bfe6f5"/><circle cx="510" cy="70" r="38" fill="#ffd54a"/>
+<g fill="#fff"><ellipse cx="120" cy="80" rx="52" ry="18"/><ellipse cx="150" cy="68" rx="30" ry="16"/><ellipse cx="400" cy="110" rx="44" ry="14"/><ellipse cx="420" cy="100" rx="24" ry="12"/></g>
+<rect y="330" width="600" height="110" fill="#8fd1a3"/><path d="M270 440L295 335H335L380 440Z" fill="#f1e2bf"/>
+<rect x="110" y="190" width="380" height="150" fill="#fff3d6"/><polygon points="90,195 300,105 510,195" style="fill:var(--coral)"/>
+<rect x="250" y="232" width="100" height="108" fill="#ffe8b0"/><rect x="277" y="272" width="46" height="68" rx="4" style="fill:var(--teal)"/>
+<rect x="132" y="236" width="76" height="58" fill="#9fd6ee" stroke="#fff" stroke-width="5"/><line x1="170" y1="236" x2="170" y2="294" stroke="#fff" stroke-width="4"/>
+<rect x="392" y="236" width="76" height="58" fill="#9fd6ee" stroke="#fff" stroke-width="5"/><line x1="430" y1="236" x2="430" y2="294" stroke="#fff" stroke-width="4"/>
+<rect x="216" y="196" width="168" height="30" rx="6" fill="#fff"/><text x="300" y="217" font-size="19" font-weight="700" text-anchor="middle" font-family="Nunito,sans-serif" style="fill:var(--teal)">TK PERTIWI</text>
+<rect x="258" y="338" width="84" height="8" fill="#e6d3a8"/>
+<line x1="540" y1="150" x2="540" y2="340" stroke="#8a7a66" stroke-width="5"/><rect x="540" y="152" width="44" height="26" fill="#e84a4a"/><rect x="540" y="165" width="44" height="13" fill="#fff"/>
+<rect x="52" y="270" width="12" height="70" fill="#8a5a36"/><circle cx="58" cy="258" r="42" fill="#4fae78"/>
+<g fill="#ff7a8a"><circle cx="150" cy="352" r="6"/><circle cx="175" cy="360" r="6"/><circle cx="440" cy="354" r="6"/><circle cx="465" cy="362" r="6"/></g></symbol></svg>
 
 <style>
 .nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(18px,5vw,56px);transition:background .3s,box-shadow .3s,padding .3s}
@@ -56,13 +76,13 @@ html[data-theme="pelangi"] .t.pelangi,html[data-theme="senja"] .t.senja,html[dat
 html[data-theme="elegan"] .links .cta,html[data-theme="elegan"] .nav.solid .links .cta{color:#121d36}
 .burger{display:none;background:none;border:0;font-size:1.7rem;color:var(--nav-ink);cursor:pointer}
 .nav.solid .burger{color:var(--ink)}
-@media(max-width:1000px){.burger{display:block}.links{position:fixed;inset:60px 14px auto 14px;flex-direction:column;align-items:stretch;background:var(--card);padding:12px;border-radius:20px;box-shadow:0 18px 50px rgba(0,0,0,.25);display:none}.links.open{display:flex}.links a,.nav .links a{color:var(--ink)!important;text-align:center}.links .cta{color:#fff!important}html[data-theme="elegan"] .links .cta{color:#121d36!important}}
+@media(max-width:1100px){.burger{display:block}.links{position:fixed;inset:60px 14px auto 14px;flex-direction:column;align-items:stretch;background:var(--card);padding:12px;border-radius:20px;box-shadow:0 18px 50px rgba(0,0,0,.25);display:none}.links.open{display:flex}.links a,.nav .links a{color:var(--ink)!important;text-align:center}.links .cta{color:#fff!important}html[data-theme="elegan"] .links .cta{color:#121d36!important}}
 </style>
 <header class="nav" id="nav">
   <a class="brand" href="#beranda"><span class="logo">🌱</span>TK Pertiwi</a>
   <button class="burger" id="burger" aria-label="Buka menu">☰</button>
   <nav class="links" id="links">
-    <a href="#beranda">Beranda</a><a href="#tentang">Tentang</a><a href="#program">Program</a><a href="#kegiatan">Kegiatan</a><a href="#fasilitas">Fasilitas</a><a href="#daftar">Pendaftaran</a><a class="cta" href="#kontak">Hubungi Kami</a>
+    <a href="#beranda">Beranda</a><a href="#tentang">Tentang</a><a href="#program">Program</a><a href="#kegiatan">Kegiatan</a><a href="#galeri">Galeri</a><a href="#fasilitas">Fasilitas</a><a href="#daftar">Pendaftaran</a><a class="cta" href="#kontak">Hubungi Kami</a>
   </nav>
 </header>
 
@@ -86,6 +106,14 @@ html[data-theme="elegan"] .links .cta,html[data-theme="elegan"] .nav.solid .link
 .hero h1{font-size:clamp(2.6rem,7vw,5.2rem);text-shadow:var(--hero-shadow);max-width:12ch}
 .hero h1 em{font-style:normal;color:var(--sun)}
 html[data-theme="senja"] .hero h1 em{color:var(--coral)}
+html[data-theme="resmi"] .hero h1 em{color:var(--teal)}
+html[data-theme="resmi"] .hero h1{font-size:clamp(2.2rem,5.6vw,4.2rem)}
+@media(max-width:760px){.hide-sm{display:none!important}}
+.hero-card{position:absolute;width:360px;height:320px;overflow:hidden;border-radius:var(--r);background:#bfe6f5}
+.hero-card svg{display:block}
+.hero-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+html[data-theme="resmi"] .hero-card{right:9%;top:27%;box-shadow:18px 18px 0 #7a1f2b,0 0 0 1px #c9a24b}
+html[data-theme="elegan"] .hero-card{right:10%;top:27%;box-shadow:16px 16px 0 #2c4170,0 0 0 1px #c9a24b}
 .hero p{font-size:clamp(1.05rem,2vw,1.3rem);max-width:34rem;margin:18px 0 28px;font-weight:600;text-shadow:var(--hero-p-shadow)}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-block;text-decoration:none;font-weight:800;padding:14px 26px;border-radius:var(--pill);transition:transform .2s;font-family:var(--fb)}
@@ -126,13 +154,23 @@ html[data-theme="elegan"] .btn.p{color:#121d36}
     <span class="geo" style="width:420px;height:420px;background:#243760;bottom:-180px;left:-120px"></span>
   </div>
   <div class="layer t elegan" data-speed=".28" style="top:0;height:100%">
-    <span class="sq" style="width:240px;height:240px;background:#2c4170;top:30%;right:12%;rotate:14deg"></span>
-    <span class="sq" style="width:240px;height:240px;border:1px solid #c9a24b;top:34%;right:8%;rotate:14deg"></span>
+    <div class="hero-card hide-sm"><svg viewBox="0 0 600 440" width="100%" height="100%" role="img" aria-label="Ilustrasi gedung TK Pertiwi"><use href="#sch" width="100%" height="100%"/></svg><img src="img/sekolah.jpg" alt="Gedung TK Pertiwi" onerror="this.remove()"></div>
   </div>
   <div class="layer t elegan" data-speed=".5" style="top:0;height:100%">
     <span class="sq" style="width:1px;height:38%;background:#c9a24b;top:0;left:7%;opacity:.5"></span>
     <span class="sq" style="width:90px;height:90px;border:1px solid #c9a24b;bottom:16%;right:30%;rotate:45deg;opacity:.7"></span>
     <span class="sq" style="width:10px;height:10px;background:#c9a24b;top:22%;right:38%;rotate:45deg"></span>
+  </div>
+
+  <div class="layer t resmi" data-speed=".12" style="top:0;height:100%">
+    <span class="sq" style="top:0;right:0;width:46%;height:100%;background:#ebe3d3"></span>
+  </div>
+  <div class="layer t resmi hide-sm" data-speed=".3" style="top:0;height:100%">
+    <div class="hero-card"><svg viewBox="0 0 600 440" width="100%" height="100%" role="img" aria-label="Ilustrasi gedung TK Pertiwi"><use href="#sch" width="100%" height="100%"/></svg><img src="img/sekolah.jpg" alt="Gedung TK Pertiwi" onerror="this.remove()"></div>
+  </div>
+  <div class="layer t resmi" data-speed=".5" style="top:0;height:100%">
+    <span class="sq" style="width:1px;height:34%;background:#c9a24b;top:0;left:6%"></span>
+    <span class="sq" style="width:64px;height:4px;background:#c9a24b;bottom:20%;left:8%"></span>
   </div>
 
   <div class="hero-in">
@@ -255,6 +293,70 @@ h2{font-size:clamp(1.9rem,4.5vw,3rem);margin-bottom:14px}
 </section>
 
 <style>
+.gal{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:1fr 1fr;gap:16px;height:clamp(400px,56vw,580px);margin-top:36px}
+.gal figure{position:relative;overflow:hidden;border-radius:var(--r);background:var(--mint);cursor:zoom-in;margin:0;box-shadow:0 12px 34px color-mix(in srgb,var(--teal) 14%,transparent)}
+.gal figure:first-child{grid-row:1/3}
+.gal img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover;will-change:transform;transition:scale .6s}
+.gal figure:hover img{scale:1.04}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 14px;color:#fff;font-weight:700;background:linear-gradient(transparent,rgba(0,0,0,.62));pointer-events:none}
+.gal .ph{display:none;position:absolute;inset:0}
+.gal .ph svg{display:block;width:100%;height:100%}
+.gal figure.noimg{cursor:default}
+.gal figure.noimg img{display:none}
+.gal figure.noimg .ph{display:block}
+@media(max-width:760px){.gal{grid-template-columns:1fr;grid-template-rows:none;height:auto}.gal figure,.gal figure:first-child{grid-row:auto;aspect-ratio:4/3}}
+.lb{position:fixed;inset:0;z-index:200;background:rgba(10,10,10,.88);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.lb.open{display:flex}
+.lb img{max-width:100%;max-height:100%;border-radius:8px}
+</style>
+<section class="pad" id="galeri" style="padding-top:0">
+  <div class="wrap">
+    <div class="reveal"><span class="eyebrow">Galeri</span><h2>Foto sekolah kami</h2><p class="lead">Gedung sekolah, ruang kelas, dan sarana bermain TK Pertiwi.</p></div>
+    <div class="gal">
+      <figure class="reveal"><img src="img/sekolah.jpg" alt="Gedung TK Pertiwi" data-speed=".07" loading="lazy"><div class="ph"><svg viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustrasi gedung TK Pertiwi">
+<rect width="600" height="440" fill="#bfe6f5"/><circle cx="510" cy="70" r="38" fill="#ffd54a"/>
+<g fill="#fff"><ellipse cx="120" cy="80" rx="52" ry="18"/><ellipse cx="150" cy="68" rx="30" ry="16"/><ellipse cx="400" cy="110" rx="44" ry="14"/><ellipse cx="420" cy="100" rx="24" ry="12"/></g>
+<rect y="330" width="600" height="110" fill="#8fd1a3"/><path d="M270 440L295 335H335L380 440Z" fill="#f1e2bf"/>
+<rect x="110" y="190" width="380" height="150" fill="#fff3d6"/><polygon points="90,195 300,105 510,195" style="fill:var(--coral)"/>
+<rect x="250" y="232" width="100" height="108" fill="#ffe8b0"/><rect x="277" y="272" width="46" height="68" rx="4" style="fill:var(--teal)"/>
+<rect x="132" y="236" width="76" height="58" fill="#9fd6ee" stroke="#fff" stroke-width="5"/><line x1="170" y1="236" x2="170" y2="294" stroke="#fff" stroke-width="4"/>
+<rect x="392" y="236" width="76" height="58" fill="#9fd6ee" stroke="#fff" stroke-width="5"/><line x1="430" y1="236" x2="430" y2="294" stroke="#fff" stroke-width="4"/>
+<rect x="216" y="196" width="168" height="30" rx="6" fill="#fff"/><text x="300" y="217" font-size="19" font-weight="700" text-anchor="middle" font-family="Nunito,sans-serif" style="fill:var(--teal)">TK PERTIWI</text>
+<rect x="258" y="338" width="84" height="8" fill="#e6d3a8"/>
+<line x1="540" y1="150" x2="540" y2="340" stroke="#8a7a66" stroke-width="5"/><rect x="540" y="152" width="44" height="26" fill="#e84a4a"/><rect x="540" y="165" width="44" height="13" fill="#fff"/>
+<rect x="52" y="270" width="12" height="70" fill="#8a5a36"/><circle cx="58" cy="258" r="42" fill="#4fae78"/>
+<g fill="#ff7a8a"><circle cx="150" cy="352" r="6"/><circle cx="175" cy="360" r="6"/><circle cx="440" cy="354" r="6"/><circle cx="465" cy="362" r="6"/></g></svg></div><figcaption>Gedung sekolah · ilustrasi</figcaption></figure>
+      <figure class="reveal"><img src="img/kelas.jpg" alt="Ruang kelas TK Pertiwi" data-speed=".07" loading="lazy"><div class="ph"><svg viewBox="0 0 600 380" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustrasi ruang kelas TK">
+<rect width="600" height="380" fill="#fff0d9"/><rect y="272" width="600" height="108" fill="#e6c28f"/>
+<rect x="50" y="46" width="130" height="110" fill="#bfe6f5" stroke="#fff" stroke-width="8"/><line x1="115" y1="46" x2="115" y2="156" stroke="#fff" stroke-width="6"/><line x1="50" y1="101" x2="180" y2="101" stroke="#fff" stroke-width="6"/><circle cx="150" cy="76" r="14" fill="#ffd54a"/>
+<rect x="240" y="44" width="310" height="150" rx="8" fill="#2f6f5e" stroke="#c98b4a" stroke-width="9"/>
+<text x="395" y="134" font-size="42" font-weight="700" text-anchor="middle" fill="#fff" font-family="Nunito,sans-serif">A B C  1 2 3</text>
+<rect x="60" y="212" width="130" height="10" fill="#c98b4a"/><g><rect x="70" y="180" width="16" height="32" fill="#e84a4a"/><rect x="88" y="186" width="14" height="26" fill="#4aa3d6"/><rect x="104" y="176" width="18" height="36" fill="#ffd54a"/><rect x="124" y="184" width="14" height="28" fill="#4fae78"/><rect x="140" y="178" width="16" height="34" fill="#8a6cf0"/></g>
+<ellipse cx="320" cy="326" rx="190" ry="34" style="fill:var(--coral);opacity:.35"/>
+<g><rect x="262" y="312" width="26" height="26" rx="4" fill="#e84a4a"/><rect x="292" y="316" width="26" height="26" rx="4" fill="#ffd54a"/><rect x="278" y="296" width="26" height="26" rx="4" fill="#4aa3d6"/></g>
+<g><rect x="70" y="262" width="100" height="14" rx="3" fill="#4aa3d6"/><rect x="82" y="276" width="8" height="44" fill="#3a82ae"/><rect x="150" y="276" width="8" height="44" fill="#3a82ae"/><rect x="100" y="288" width="36" height="8" fill="#ff7a59"/><rect x="104" y="296" width="6" height="26" fill="#d4553a"/>
+<rect x="440" y="262" width="100" height="14" rx="3" fill="#4fae78"/><rect x="452" y="276" width="8" height="44" fill="#3d8d60"/><rect x="520" y="276" width="8" height="44" fill="#3d8d60"/><rect x="470" y="288" width="36" height="8" fill="#ffd54a"/><rect x="474" y="296" width="6" height="26" fill="#c9a800"/></g></svg></div><figcaption>Ruang kelas · ilustrasi</figcaption></figure>
+      <figure class="reveal"><img src="img/bermain.jpg" alt="Sarana bermain TK Pertiwi" data-speed=".07" loading="lazy"><div class="ph"><svg viewBox="0 0 600 380" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustrasi sarana bermain anak">
+<rect width="600" height="380" fill="#c8ecf8"/><circle cx="520" cy="60" r="32" fill="#ffd54a"/>
+<g fill="#fff"><ellipse cx="110" cy="70" rx="48" ry="16"/><ellipse cx="135" cy="60" rx="26" ry="14"/><ellipse cx="330" cy="50" rx="40" ry="12"/></g>
+<rect y="250" width="600" height="130" fill="#8fd1a3"/>
+<rect x="86" y="150" width="76" height="100" fill="#ffb347"/><polygon points="76,150 124,112 172,150" style="fill:var(--coral)"/><rect x="108" y="196" width="32" height="54" fill="#d9892a"/>
+<path d="M162 160 Q232 176 262 244" stroke="#4aa3d6" stroke-width="20" fill="none" stroke-linecap="round"/>
+<g stroke="#7a5230" stroke-width="7" stroke-linecap="round"><line x1="330" y1="124" x2="500" y2="124"/><line x1="330" y1="124" x2="316" y2="252"/><line x1="500" y1="124" x2="514" y2="252"/></g>
+<g stroke="#555" stroke-width="3"><line x1="378" y1="124" x2="378" y2="204"/><line x1="450" y1="124" x2="450" y2="204"/></g>
+<rect x="362" y="204" width="32" height="9" rx="3" fill="#e84a4a"/><rect x="434" y="204" width="32" height="9" rx="3" fill="#8a6cf0"/>
+<line x1="296" y1="306" x2="456" y2="276" stroke="#4fae78" stroke-width="10" stroke-linecap="round" transform="translate(-230 22)"/>
+<polygon points="-60,322 -76,352 -44,352" transform="translate(206 0)" fill="#7a5230"/>
+<rect x="290" y="316" width="130" height="40" rx="6" fill="#f1dfae"/><circle cx="330" cy="336" r="9" fill="#ff7a59"/><rect x="360" y="328" width="18" height="14" fill="#4aa3d6"/>
+<rect x="556" y="200" width="12" height="60" fill="#8a5a36"/><circle cx="562" cy="188" r="38" fill="#4fae78"/>
+<g fill="#ff7a8a"><circle cx="40" cy="330" r="6"/><circle cx="62" cy="340" r="6"/><circle cx="520" cy="338" r="6"/></g></svg></div><figcaption>Sarana bermain · ilustrasi</figcaption></figure>
+    </div>
+    <p style="margin-top:14px"><span class="note">Gambar sementara berupa ilustrasi. Foto asli sekolah akan menyusul.</span></p>
+  </div>
+</section>
+<div class="lb" id="lb" role="dialog" aria-label="Foto diperbesar"><img id="lbImg" alt=""></div>
+
+<style>
 .fac{position:relative;overflow:hidden;color:#fff;background:var(--teal-d)}
 .fac .bg{position:absolute;inset:-25% 0;background:
  radial-gradient(circle at 80% 20%,color-mix(in srgb,var(--sun) 38%,transparent) 0 160px,transparent 161px),
@@ -351,6 +453,7 @@ footer b{font-family:var(--fh);color:#fff;font-size:1.2rem;display:block;margin-
     <button class="sw-opt" data-t="pelangi" aria-pressed="true"><span class="sw-dots"><i style="background:#127c78"></i><i style="background:#ff7a59"></i><i style="background:#ffc83d"></i></span>Ceria Pelangi</button>
     <button class="sw-opt" data-t="senja" aria-pressed="false"><span class="sw-dots"><i style="background:#7b5ea7"></i><i style="background:#e0708f"></i><i style="background:#ffd9a0"></i></span>Langit Senja</button>
     <button class="sw-opt" data-t="elegan" aria-pressed="false"><span class="sw-dots"><i style="background:#1b2a4a"></i><i style="background:#c9a24b"></i><i style="background:#dce6f5"></i></span>Elegan Profesional</button>
+    <button class="sw-opt" data-t="resmi" aria-pressed="false"><span class="sw-dots"><i style="background:#7a1f2b"></i><i style="background:#c9a24b"></i><i style="background:#efe9df"></i></span>Resmi Institusi</button>
   </div>
   <button class="sw-btn" id="swBtn" aria-expanded="false" aria-controls="swPanel">🎨 Tema</button>
 </div>
@@ -368,10 +471,21 @@ footer b{font-family:var(--fh);color:#fff;font-size:1.2rem;display:block;margin-
     if(save){try{localStorage.setItem('tk-pertiwi-theme',t)}catch(e){}}
   }
   var saved=null;try{saved=localStorage.getItem('tk-pertiwi-theme')}catch(e){}
-  if(saved&&['pelangi','senja','elegan'].indexOf(saved)>-1)setTheme(saved,false);
+  if(saved&&['pelangi','senja','elegan','resmi'].indexOf(saved)>-1)setTheme(saved,false);
   swBtn.addEventListener('click',function(){var o=swPanel.classList.toggle('open');swBtn.setAttribute('aria-expanded',o)});
   opts.forEach(function(o){o.addEventListener('click',function(){setTheme(o.dataset.t,true)})});
   document.addEventListener('click',function(e){if(!e.target.closest('.sw-wrap')){swPanel.classList.remove('open');swBtn.setAttribute('aria-expanded','false')}});
+
+  var lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg');
+  document.querySelectorAll('.gal figure').forEach(function(f){
+    var im=f.querySelector('img');
+    function miss(){f.classList.add('noimg')}
+    im.addEventListener('error',miss);
+    if(im.complete&&im.naturalWidth===0)miss();
+    f.addEventListener('click',function(){if(f.classList.contains('noimg'))return;lbImg.src=im.src;lbImg.alt=im.alt;lb.classList.add('open')});
+  });
+  lb.addEventListener('click',function(){lb.classList.remove('open')});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('open')});
 
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var layers=[].slice.call(document.querySelectorAll('[data-speed]')),ticking=false;
