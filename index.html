@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TK Pertiwi Bojonegoro — Taman Kanak-kanak</title>
-<meta name="claude:search" content="Website profil Taman Kanak-kanak (TK) Pertiwi di Bojonegoro, Jawa Timur, dengan efek parallax dan empat pilihan tema tampilan: Ceria Pelangi, Langit Senja, Elegan Profesional, dan Resmi Institusi, serta galeri foto sekolah. Berisi tentang sekolah, program, kegiatan, fasilitas, pendaftaran, dan kontak. Mirip landing page sekolah PAUD/TK.">
+<meta name="claude:search" content="Website profil Taman Kanak-kanak (TK) Pertiwi di Bojonegoro, Jawa Timur, dengan efek parallax dan lima pilihan tema tampilan: Ceria Pelangi, Langit Senja, Elegan Profesional, Resmi Institusi, dan Edu Modern, serta galeri foto sekolah. Berisi tentang sekolah, program, kegiatan, fasilitas, pendaftaran, dan kontak. Mirip landing page sekolah PAUD/TK.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Quicksand:wght@500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Quicksand:wght@500;600;700&family=Merriweather:wght@400;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root,html[data-theme="pelangi"]{
  --ink:#1f3a3d;--muted:#5a7174;--teal:#127c78;--teal-d:#0b5552;--coral:#ff7a59;--coral-d:#d4553a;--sun:#ffc83d;
@@ -37,13 +37,20 @@ html[data-theme="resmi"]{
  --hero-bg:linear-gradient(#f8f6f1,#ece6da);--hero-ink:#3a1219;--hero-shadow:none;--hero-p-shadow:none;
  --hill1:#e3dccd;--hill2:#d8cfbd;--sunc:#c9a24b;--pill-bg:rgba(122,31,43,.08);--pill-ink:#7a1f2b;--nav-ink:#3a1219;--nav-hover:rgba(122,31,43,.08);--hint:#4f121b;--foot:#2b0a10;
  --p1:#7a1f2b;--p2:#4f121b;--p3:#c9a24b;--p4:#8a8178;--p5:#a34a55;--p6:#5b5550}
+html[data-theme="edu"]{
+ --ink:#14213d;--muted:#55627f;--teal:#3b5bdb;--teal-d:#2543b0;--coral:#e8590c;--coral-d:#b94309;--sun:#ffc93c;
+ --cream:#f5f8ff;--card:#fff;--mint:#e7eeff;--r:28px;--pill:99px;--eyebrow:#e8590c;
+ --fh:'Poppins',sans-serif;--fb:'Nunito',system-ui,sans-serif;
+ --hero-bg:linear-gradient(180deg,#eaf0ff 0%,#f7f9ff 100%);--hero-ink:#14213d;--hero-shadow:none;--hero-p-shadow:none;
+ --hill1:#dfe8ff;--hill2:#fff0dc;--sunc:#ffc93c;--pill-bg:#fff;--pill-ink:#2543b0;--nav-ink:#14213d;--nav-hover:rgba(59,91,219,.1);--hint:#3b5bdb;--foot:#101a3a;
+ --p1:#3b5bdb;--p2:#e8590c;--p3:#2fb67c;--p4:#8b5cf6;--p5:#f0508a;--p6:#0ea5e9}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
 body{font-family:var(--fb);color:var(--ink);background:var(--cream);line-height:1.65;overflow-x:hidden;transition:background .4s,color .4s}
 h1,h2,h3{font-family:var(--fh);line-height:1.15;font-weight:600}
 a{color:inherit}
 .t{display:none}
-html[data-theme="pelangi"] .t.pelangi,html[data-theme="senja"] .t.senja,html[data-theme="elegan"] .t.elegan,html[data-theme="resmi"] .t.resmi{display:block}
+html[data-theme="pelangi"] .t.pelangi,html[data-theme="senja"] .t.senja,html[data-theme="elegan"] .t.elegan,html[data-theme="resmi"] .t.resmi,html[data-theme="edu"] .t.edu{display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -114,6 +121,11 @@ html[data-theme="resmi"] .hero h1{font-size:clamp(2.2rem,5.6vw,4.2rem)}
 .hero-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 html[data-theme="resmi"] .hero-card{right:9%;top:27%;box-shadow:18px 18px 0 #7a1f2b,0 0 0 1px #c9a24b}
 html[data-theme="elegan"] .hero-card{right:10%;top:27%;box-shadow:16px 16px 0 #2c4170,0 0 0 1px #c9a24b}
+html[data-theme="edu"] .hero h1{font-weight:700;letter-spacing:-.02em}
+html[data-theme="edu"] .hero h1 em{color:var(--coral)}
+.edu-wrap{position:absolute;right:8%;top:23%;width:410px;height:340px}
+html[data-theme="edu"] .edu-wrap .hero-card{position:relative;width:100%;height:100%;border:8px solid #fff;border-radius:34px;box-shadow:0 34px 70px rgba(59,91,219,.28)}
+.chip{position:absolute;display:flex;align-items:center;gap:8px;background:#fff;color:#14213d;border-radius:99px;padding:10px 16px;font-weight:800;font-size:.85rem;box-shadow:0 14px 34px rgba(20,33,61,.18);animation:bob 5s ease-in-out infinite;white-space:nowrap}
 .hero p{font-size:clamp(1.05rem,2vw,1.3rem);max-width:34rem;margin:18px 0 28px;font-weight:600;text-shadow:var(--hero-p-shadow)}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-block;text-decoration:none;font-weight:800;padding:14px 26px;border-radius:var(--pill);transition:transform .2s;font-family:var(--fb)}
@@ -173,6 +185,25 @@ html[data-theme="elegan"] .btn.p{color:#121d36}
     <span class="sq" style="width:64px;height:4px;background:#c9a24b;bottom:20%;left:8%"></span>
   </div>
 
+  <div class="layer t edu" data-speed=".12" style="top:0;height:100%">
+    <span class="geo" style="width:600px;height:600px;background:#dfe8ff;top:-190px;right:-150px"></span>
+    <span class="geo" style="width:400px;height:400px;background:#fff0dc;bottom:-170px;left:-110px"></span>
+  </div>
+  <div class="layer t edu hide-sm" data-speed=".3" style="top:0;height:100%">
+    <div class="edu-wrap">
+      <div class="hero-card"><svg viewBox="0 0 600 440" width="100%" height="100%" role="img" aria-label="Ilustrasi gedung TK Pertiwi"><use href="#sch" width="100%" height="100%"/></svg><img src="img/sekolah.jpg" alt="Gedung TK Pertiwi" onerror="this.remove()"></div>
+      <span class="chip" style="left:-56px;top:36px">⭐ 4,0 di Google Maps</span>
+      <span class="chip" style="right:-26px;bottom:-20px;animation-delay:-2s">🏫 TK Bojonegoro</span>
+      <span class="chip" style="right:-34px;top:-18px;animation-delay:-3.5s">🧒 Belajar sambil bermain</span>
+    </div>
+  </div>
+  <div class="layer t edu" data-speed=".5" style="top:0;height:100%">
+    <span class="geo" style="width:22px;height:22px;background:#e8590c;top:30%;left:48%"></span>
+    <span class="geo" style="width:64px;height:64px;border:6px solid #3b5bdb;opacity:.35;bottom:20%;left:46%"></span>
+    <span class="geo" style="width:16px;height:16px;background:#ffc93c;top:18%;left:36%"></span>
+    <span class="geo" style="width:34px;height:34px;background:#2fb67c;opacity:.7;bottom:26%;right:42%"></span>
+  </div>
+
   <div class="hero-in">
     <span class="pill">🏫 Taman Kanak-kanak · Bojonegoro</span>
     <h1>Tempat si kecil <em>tumbuh</em> &amp; bermain</h1>
@@ -228,6 +259,29 @@ h2{font-size:clamp(1.9rem,4.5vw,3rem);margin-bottom:14px}
       </ul>
     </div>
     <div class="art reveal"><span class="big">🧒</span><i style="top:10%;left:12%">🎨</i><i style="top:16%;right:12%;animation-delay:-1s">📚</i><i style="bottom:12%;left:16%;animation-delay:-2s">🧩</i><i style="bottom:14%;right:14%;animation-delay:-3s">🎵</i></div>
+  </div>
+</section>
+
+<style>
+.only-edu{display:none}
+html[data-theme="edu"] .only-edu{display:block}
+.adv{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:34px}
+.adv-i{background:var(--card);border:2px solid var(--mint);border-radius:var(--r);padding:26px 22px;transition:transform .3s,border-color .3s}
+.adv-i:hover{transform:translateY(-6px);border-color:var(--c)}
+.adv-i:nth-child(1){--c:var(--p1)}.adv-i:nth-child(2){--c:var(--p2)}.adv-i:nth-child(3){--c:var(--p3)}.adv-i:nth-child(4){--c:var(--p4)}
+.adv-i .b{width:58px;height:58px;border-radius:20px;display:grid;place-items:center;font-size:1.8rem;background:color-mix(in srgb,var(--c) 16%,#fff);margin-bottom:14px}
+.adv-i h3{font-size:1.12rem;margin-bottom:6px}.adv-i p{color:var(--muted);font-size:.95rem}
+</style>
+<section class="only-edu" style="padding:0 0 clamp(48px,8vw,90px)">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center"><span class="eyebrow">Kenapa TK Pertiwi?</span><h2>Belajar jadi petualangan seru</h2></div>
+    <div class="adv">
+      <div class="adv-i reveal"><div class="b">🎲</div><h3>Belajar sambil bermain</h3><p>Setiap konsep dikenalkan lewat permainan yang menyenangkan.</p></div>
+      <div class="adv-i reveal"><div class="b">🧑‍🏫</div><h3>Guru pendamping</h3><p>Guru yang sabar mendampingi anak sesuai tahap perkembangannya.</p></div>
+      <div class="adv-i reveal"><div class="b">🛡️</div><h3>Lingkungan aman</h3><p>Ruang belajar dan bermain yang nyaman dan ramah anak.</p></div>
+      <div class="adv-i reveal"><div class="b">👨‍👩‍👧</div><h3>Dekat dengan orang tua</h3><p>Komunikasi terbuka agar orang tua ikut memantau perkembangan anak.</p></div>
+    </div>
+    <p style="text-align:center"><span class="note">Poin keunggulan contoh — sesuaikan dengan keunggulan resmi sekolah.</span></p>
   </div>
 </section>
 
@@ -371,11 +425,12 @@ h2{font-size:clamp(1.9rem,4.5vw,3rem);margin-bottom:14px}
 </style>
 <section class="pad fac" id="fasilitas">
   <div class="bg" data-speed="-.2"></div>
+  <svg class="only-edu" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:0;bottom:-1px;width:100%;height:64px"><path d="M0 44Q180 4 360 34T720 34T1080 34T1440 22V80H0Z" style="fill:var(--cream)"/></svg>
   <div class="wrap">
     <div class="reveal"><span class="eyebrow">Fasilitas</span><h2>Lingkungan yang mendukung</h2><p class="lead">Ruang belajar dan bermain yang nyaman agar anak merasa aman setiap hari.</p></div>
     <div class="fgrid">
       <div class="f reveal"><b>🏫</b><h3>Ruang Kelas</h3><p>Ruang cerah dengan sudut belajar tematik.</p></div>
-      <div class="f reveal"><b>🛝</b><h3>Area Bermain</h3><p>Tempat bermain luar ruang untuk bergerak bebas.</p></div>
+      <div class="f reveal"><b>🎠</b><h3>Area Bermain</h3><p>Tempat bermain luar ruang untuk bergerak bebas.</p></div>
       <div class="f reveal"><b>📚</b><h3>Pojok Baca</h3><p>Koleksi buku cerita bergambar.</p></div>
       <div class="f reveal"><b>🧼</b><h3>Sanitasi Bersih</h3><p>Toilet dan tempat cuci tangan ramah anak.</p></div>
     </div>
@@ -390,6 +445,25 @@ h2{font-size:clamp(1.9rem,4.5vw,3rem);margin-bottom:14px}
 html[data-theme="elegan"] .sp::before{color:#121d36}
 .sp h3{font-size:1.15rem;margin-bottom:6px}.sp p{color:var(--muted);font-size:.95rem}
 </style>
+<style>
+.cta-b{position:relative;overflow:hidden;border-radius:calc(var(--r)*1.3);background:linear-gradient(135deg,#3b5bdb,#2543b0);color:#fff;padding:clamp(34px,6vw,64px);display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.cta-b>div{position:relative;max-width:34rem}
+.cta-b h2{margin-bottom:8px}
+.cta-b p{opacity:.92;font-size:1.08rem}
+.cta-b .o{position:absolute;border-radius:50%;pointer-events:none;will-change:transform}
+.cta-b .btns{position:relative}
+</style>
+<section class="only-edu" style="padding:clamp(64px,10vw,110px) 0 clamp(48px,8vw,90px)">
+  <div class="wrap">
+    <div class="cta-b reveal">
+      <span class="o" data-speed="-.12" style="width:260px;height:260px;background:#e8590c;opacity:.85;right:-70px;top:-90px"></span>
+      <span class="o" data-speed=".1" style="width:120px;height:120px;background:#ffc93c;left:38%;bottom:-60px"></span>
+      <div><h2>Yuk, kenalan dengan TK Pertiwi</h2><p>Kunjungi sekolah dan lihat langsung suasana belajar si kecil.</p></div>
+      <div class="btns"><a class="btn p" href="#daftar">Lihat cara mendaftar</a><a class="btn s" href="#kontak">Hubungi kami</a></div>
+    </div>
+  </div>
+</section>
+
 <section class="pad" id="daftar">
   <div class="wrap">
     <div class="reveal"><span class="eyebrow">Pendaftaran</span><h2>Bagaimana cara mendaftar?</h2><p class="lead">Langkah umum pendaftaran siswa baru. Untuk syarat, jadwal, dan biaya yang berlaku, silakan hubungi sekolah langsung.</p></div>
@@ -453,6 +527,7 @@ footer b{font-family:var(--fh);color:#fff;font-size:1.2rem;display:block;margin-
     <button class="sw-opt" data-t="pelangi" aria-pressed="true"><span class="sw-dots"><i style="background:#127c78"></i><i style="background:#ff7a59"></i><i style="background:#ffc83d"></i></span>Ceria Pelangi</button>
     <button class="sw-opt" data-t="senja" aria-pressed="false"><span class="sw-dots"><i style="background:#7b5ea7"></i><i style="background:#e0708f"></i><i style="background:#ffd9a0"></i></span>Langit Senja</button>
     <button class="sw-opt" data-t="elegan" aria-pressed="false"><span class="sw-dots"><i style="background:#1b2a4a"></i><i style="background:#c9a24b"></i><i style="background:#dce6f5"></i></span>Elegan Profesional</button>
+    <button class="sw-opt" data-t="edu" aria-pressed="false"><span class="sw-dots"><i style="background:#3b5bdb"></i><i style="background:#e8590c"></i><i style="background:#ffc93c"></i></span>Edu Modern</button>
     <button class="sw-opt" data-t="resmi" aria-pressed="false"><span class="sw-dots"><i style="background:#7a1f2b"></i><i style="background:#c9a24b"></i><i style="background:#efe9df"></i></span>Resmi Institusi</button>
   </div>
   <button class="sw-btn" id="swBtn" aria-expanded="false" aria-controls="swPanel">🎨 Tema</button>
@@ -471,7 +546,7 @@ footer b{font-family:var(--fh);color:#fff;font-size:1.2rem;display:block;margin-
     if(save){try{localStorage.setItem('tk-pertiwi-theme',t)}catch(e){}}
   }
   var saved=null;try{saved=localStorage.getItem('tk-pertiwi-theme')}catch(e){}
-  if(saved&&['pelangi','senja','elegan','resmi'].indexOf(saved)>-1)setTheme(saved,false);
+  if(saved&&['pelangi','senja','elegan','resmi','edu'].indexOf(saved)>-1)setTheme(saved,false);
   swBtn.addEventListener('click',function(){var o=swPanel.classList.toggle('open');swBtn.setAttribute('aria-expanded',o)});
   opts.forEach(function(o){o.addEventListener('click',function(){setTheme(o.dataset.t,true)})});
   document.addEventListener('click',function(e){if(!e.target.closest('.sw-wrap')){swPanel.classList.remove('open');swBtn.setAttribute('aria-expanded','false')}});
