@@ -487,6 +487,8 @@ html[data-theme="elegan"] .sp::before{color:#121d36}
 .rate .n{font-family:var(--fh);font-size:4.4rem;font-weight:700;line-height:1}
 .rate .s{font-size:1.6rem;color:var(--sun);letter-spacing:4px}
 .rate p{opacity:.9}
+.walink{font-weight:800;color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+.btn.wa{background:#25d366;color:#06361b;box-shadow:0 6px 0 #1a9c4b}
 @media(max-width:820px){.cbox{grid-template-columns:1fr}}
 footer{background:var(--foot);color:rgba(255,255,255,.78);text-align:center;padding:36px 20px;font-size:.92rem}
 footer b{font-family:var(--fh);color:#fff;font-size:1.2rem;display:block;margin-bottom:6px}
@@ -497,9 +499,12 @@ footer b{font-family:var(--fh);color:#fff;font-size:1.2rem;display:block;margin-
     <div class="cbox">
       <div class="panel reveal">
         <div class="row"><div class="i">📍</div><div><b>Alamat</b><span>Jl. RA Kartini No. 2, Kadipaten, Kec. Bojonegoro, Kabupaten Bojonegoro, Jawa Timur 62111</span></div></div>
-        <div class="row"><div class="i">📞</div><div><b>Telepon / WhatsApp</b><span>[isi nomor resmi sekolah]</span></div></div>
+        <div class="row"><div class="i">📞</div><div><b>Telepon / WhatsApp</b><span><a class="walink" data-wa href="https://wa.me/12345678" target="_blank" rel="noopener">12345678</a></span></div></div>
         <div class="row"><div class="i">🕗</div><div><b>Jam Layanan</b><span>[isi jam operasional sekolah]</span></div></div>
-        <a class="btn p" href="https://www.google.com/maps/search/?api=1&query=TK+Pertiwi+Jl.+RA+Kartini+No.2+Bojonegoro" target="_blank" rel="noopener">Buka di Google Maps</a>
+        <div class="btns">
+          <a class="btn wa" data-wa href="https://wa.me/12345678" target="_blank" rel="noopener">💬 Chat via WhatsApp</a>
+          <a class="btn p" href="https://www.google.com/maps/search/?api=1&query=TK+Pertiwi+Jl.+RA+Kartini+No.2+Bojonegoro" target="_blank" rel="noopener">Buka di Google Maps</a>
+        </div>
       </div>
       <div class="panel rate reveal">
         <div class="n">4,0</div><div class="s">★★★★☆</div>
@@ -535,6 +540,12 @@ footer b{font-family:var(--fh);color:#fff;font-size:1.2rem;display:block;margin-
 
 <script>
 (function(){
+  var WA_NUMBER='12345678';
+  var WA_TEXT='Halo TK Pertiwi, saya ingin bertanya tentang pendaftaran.';
+  document.querySelectorAll('[data-wa]').forEach(function(a){
+    a.href='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(WA_TEXT);
+    if(a.classList.contains('walink'))a.textContent=WA_NUMBER;
+  });
   var root=document.documentElement,nav=document.getElementById('nav'),links=document.getElementById('links'),burger=document.getElementById('burger');
   burger.addEventListener('click',function(){links.classList.toggle('open')});
   links.addEventListener('click',function(e){if(e.target.tagName==='A')links.classList.remove('open')});
