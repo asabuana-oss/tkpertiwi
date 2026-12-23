@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TK Pertiwi Bojonegoro — Taman Kanak-kanak</title>
-<meta name="claude:search" content="Website profil Taman Kanak-kanak (TK) Pertiwi di Bojonegoro, Jawa Timur, dengan efek parallax dan lima pilihan tema tampilan: Ceria Pelangi, Langit Senja, Elegan Profesional, Resmi Institusi, dan Edu Modern, serta galeri foto sekolah. Berisi tentang sekolah, program, kegiatan, fasilitas, pendaftaran, dan kontak. Mirip landing page sekolah PAUD/TK.">
+<meta name="claude:search" content="Website profil Taman Kanak-kanak (TK) Pertiwi di Bojonegoro, Jawa Timur, dengan efek parallax dan enam pilihan tema tampilan: Ceria Pelangi, Langit Senja, Elegan Profesional, Resmi Institusi, Edu Modern, dan Portal Edukasi, serta galeri foto sekolah. Berisi tentang sekolah, program, kegiatan, fasilitas, pendaftaran, dan kontak. Mirip landing page sekolah PAUD/TK.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Quicksand:wght@500;600;700&family=Merriweather:wght@400;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -44,13 +44,20 @@ html[data-theme="edu"]{
  --hero-bg:linear-gradient(180deg,#eaf0ff 0%,#f7f9ff 100%);--hero-ink:#14213d;--hero-shadow:none;--hero-p-shadow:none;
  --hill1:#dfe8ff;--hill2:#fff0dc;--sunc:#ffc93c;--pill-bg:#fff;--pill-ink:#2543b0;--nav-ink:#14213d;--nav-hover:rgba(59,91,219,.1);--hint:#3b5bdb;--foot:#101a3a;
  --p1:#3b5bdb;--p2:#e8590c;--p3:#2fb67c;--p4:#8b5cf6;--p5:#f0508a;--p6:#0ea5e9}
+html[data-theme="portal"]{
+ --ink:#14213d;--muted:#55627f;--teal:#1b86d9;--teal-d:#0f5fae;--coral:#e8590c;--coral-d:#b94309;--sun:#ffc93c;
+ --cream:#f3f8ff;--card:#fff;--mint:#e3f0ff;--r:20px;--pill:99px;--eyebrow:#e8590c;
+ --fh:'Poppins',sans-serif;--fb:'Nunito',system-ui,sans-serif;
+ --hero-bg:linear-gradient(180deg,#1e9be8 0%,#2f86e0 70%,#3b6fd4 100%);--hero-ink:#fff;--hero-shadow:none;--hero-p-shadow:none;
+ --hill1:#2f86e0;--hill2:#3b6fd4;--sunc:#ffc93c;--pill-bg:rgba(255,255,255,.2);--pill-ink:#fff;--nav-ink:#fff;--nav-hover:rgba(255,255,255,.18);--hint:#fff;--foot:#0c2a52;
+ --p1:#1b86d9;--p2:#e8590c;--p3:#2fb67c;--p4:#8b5cf6;--p5:#f0508a;--p6:#0ea5e9}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
 body{font-family:var(--fb);color:var(--ink);background:var(--cream);line-height:1.65;overflow-x:hidden;transition:background .4s,color .4s}
 h1,h2,h3{font-family:var(--fh);line-height:1.15;font-weight:600}
 a{color:inherit}
 .t{display:none}
-html[data-theme="pelangi"] .t.pelangi,html[data-theme="senja"] .t.senja,html[data-theme="elegan"] .t.elegan,html[data-theme="resmi"] .t.resmi,html[data-theme="edu"] .t.edu{display:block}
+html[data-theme="pelangi"] .t.pelangi,html[data-theme="senja"] .t.senja,html[data-theme="elegan"] .t.elegan,html[data-theme="resmi"] .t.resmi,html[data-theme="edu"] .t.edu,html[data-theme="portal"] .t.portal{display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -85,6 +92,7 @@ html[data-theme="elegan"] .links .cta,html[data-theme="elegan"] .nav.solid .link
 .nav.solid .burger{color:var(--ink)}
 @media(max-width:1100px){.burger{display:block}.links{position:fixed;inset:60px 14px auto 14px;flex-direction:column;align-items:stretch;background:var(--card);padding:12px;border-radius:20px;box-shadow:0 18px 50px rgba(0,0,0,.25);display:none}.links.open{display:flex}.links a,.nav .links a{color:var(--ink)!important;text-align:center}.links .cta{color:#fff!important}html[data-theme="elegan"] .links .cta{color:#121d36!important}}
 </style>
+<div class="infobar"><span>📢 Info pendaftaran &amp; kontak lewat WhatsApp</span><a class="ib" data-wa href="https://wa.me/12345678" target="_blank" rel="noopener">Hubungi</a></div>
 <header class="nav" id="nav">
   <a class="brand" href="#beranda"><span class="logo">🌱</span>TK Pertiwi</a>
   <button class="burger" id="burger" aria-label="Buka menu">☰</button>
@@ -204,13 +212,43 @@ html[data-theme="elegan"] .btn.p{color:#121d36}
     <span class="geo" style="width:34px;height:34px;background:#2fb67c;opacity:.7;bottom:26%;right:42%"></span>
   </div>
 
+  <div class="layer t portal" data-speed=".12" style="top:0;height:100%">
+    <span class="geo" style="width:640px;height:640px;background:rgba(255,255,255,.08);top:-220px;right:-160px"></span>
+    <span class="geo" style="width:420px;height:420px;background:rgba(255,255,255,.07);bottom:-200px;left:-120px"></span>
+  </div>
+  <div class="layer t portal hide-sm" data-speed=".3" style="top:0;height:100%">
+    <div class="edu-wrap">
+      <div class="hero-card"><svg viewBox="0 0 600 440" width="100%" height="100%" role="img" aria-label="Ilustrasi gedung TK Pertiwi"><use href="#sch" width="100%" height="100%"/></svg><img src="img/sekolah.jpg" alt="Gedung TK Pertiwi" onerror="this.remove()"></div>
+      <span class="chip" style="left:-56px;top:36px">⭐ 4,0 di Google Maps</span>
+      <span class="chip" style="right:-26px;bottom:-20px;animation-delay:-2s">🏫 TK Bojonegoro</span>
+      <span class="chip" style="right:-34px;top:-18px;animation-delay:-3.5s">🎒 Belajar sambil bermain</span>
+    </div>
+  </div>
+  <div class="layer t portal" data-speed=".5" style="top:0;height:100%">
+    <span class="geo" style="width:20px;height:20px;background:#ffc93c;top:26%;left:47%"></span>
+    <span class="geo" style="width:60px;height:60px;border:6px solid rgba(255,255,255,.4);bottom:12%;left:60%"></span>
+    <span class="geo" style="width:14px;height:14px;background:#e8590c;top:18%;left:38%"></span>
+  </div>
+
   <div class="hero-in">
     <span class="pill">🏫 Taman Kanak-kanak · Bojonegoro</span>
     <h1>Tempat si kecil <em>tumbuh</em> &amp; bermain</h1>
     <p>TK Pertiwi menemani anak belajar dengan gembira: mengenal huruf, angka, budi pekerti, dan percaya diri sejak dini.</p>
     <div class="btns"><a class="btn p" href="#daftar">Informasi Pendaftaran</a><a class="btn s" href="#tentang">Kenali Kami</a></div>
+    <form class="wa-form" id="waForm" autocomplete="off"><input id="waName" type="text" maxlength="60" placeholder="Nama Bapak/Ibu" aria-label="Nama Bapak/Ibu"><button type="submit">💬 Tanya via WhatsApp</button></form>
+    <small class="wa-hint">Nama hanya dipakai untuk membuka chat WhatsApp.</small>
   </div>
   <div class="scroll-hint">▼ gulir</div>
+</section>
+
+<section class="cats-sec" aria-label="Menu informasi">
+  <div class="wrap"><div class="catg reveal">
+    <button type="button" class="cat" data-d="program" style="--c:var(--p1)"><span class="ci">📚</span><b>Program Belajar</b><small>Lihat detail ›</small></button>
+    <button type="button" class="cat" data-d="kegiatan" style="--c:var(--p2)"><span class="ci">🎨</span><b>Kegiatan Harian</b><small>Lihat detail ›</small></button>
+    <button type="button" class="cat" data-d="galeri" style="--c:var(--p3)"><span class="ci">📷</span><b>Galeri Foto</b><small>Lihat detail ›</small></button>
+    <button type="button" class="cat" data-d="fasilitas" style="--c:var(--p4)"><span class="ci">🏫</span><b>Fasilitas</b><small>Lihat detail ›</small></button>
+    <button type="button" class="cat" data-d="daftar" style="--c:var(--p5)"><span class="ci">📝</span><b>Pendaftaran</b><small>Lihat detail ›</small></button>
+  </div></div>
 </section>
 
 <style>
@@ -315,12 +353,12 @@ html[data-theme="edu"] .only-edu{display:block}
   <div class="wrap">
     <div class="reveal"><span class="eyebrow">Program Belajar</span><h2>Tumbuh seimbang dari berbagai sisi</h2><p class="lead">Kegiatan belajar dirancang agar anak berkembang utuh: iman, karakter, kemampuan berpikir, bahasa, gerak, dan seni.</p></div>
     <div class="cards">
-      <div class="card reveal"><div class="ic">🕌</div><h3>Nilai Agama &amp; Moral</h3><p>Doa harian, adab, dan kebiasaan baik: jujur, berbagi, dan saling menghormati.</p></div>
-      <div class="card reveal"><div class="ic">🔤</div><h3>Bahasa &amp; Literasi</h3><p>Mengenal huruf, bercerita, dan menyukai buku melalui lagu dan permainan.</p></div>
-      <div class="card reveal"><div class="ic">🔢</div><h3>Kognitif &amp; Numerasi</h3><p>Berhitung, mengenal bentuk dan warna, serta memecahkan masalah sederhana.</p></div>
-      <div class="card reveal"><div class="ic">🤸</div><h3>Motorik &amp; Jasmani</h3><p>Senam, permainan gerak, dan melatih otot halus lewat meronce dan menggunting.</p></div>
-      <div class="card reveal"><div class="ic">🎨</div><h3>Seni &amp; Kreativitas</h3><p>Menggambar, mewarnai, bernyanyi, dan berkarya dari bahan di sekitar.</p></div>
-      <div class="card reveal"><div class="ic">🤝</div><h3>Sosial &amp; Emosional</h3><p>Belajar bekerja sama, mengelola perasaan, dan percaya diri tampil di depan teman.</p></div>
+      <div class="card reveal" data-d="p-agama"><div class="ic">🕌</div><h3>Nilai Agama &amp; Moral</h3><p>Doa harian, adab, dan kebiasaan baik: jujur, berbagi, dan saling menghormati.</p></div>
+      <div class="card reveal" data-d="p-bahasa"><div class="ic">🔤</div><h3>Bahasa &amp; Literasi</h3><p>Mengenal huruf, bercerita, dan menyukai buku melalui lagu dan permainan.</p></div>
+      <div class="card reveal" data-d="p-kognitif"><div class="ic">🔢</div><h3>Kognitif &amp; Numerasi</h3><p>Berhitung, mengenal bentuk dan warna, serta memecahkan masalah sederhana.</p></div>
+      <div class="card reveal" data-d="p-motorik"><div class="ic">🤸</div><h3>Motorik &amp; Jasmani</h3><p>Senam, permainan gerak, dan melatih otot halus lewat meronce dan menggunting.</p></div>
+      <div class="card reveal" data-d="p-seni"><div class="ic">🎨</div><h3>Seni &amp; Kreativitas</h3><p>Menggambar, mewarnai, bernyanyi, dan berkarya dari bahan di sekitar.</p></div>
+      <div class="card reveal" data-d="p-sosial"><div class="ic">🤝</div><h3>Sosial &amp; Emosional</h3><p>Belajar bekerja sama, mengelola perasaan, dan percaya diri tampil di depan teman.</p></div>
     </div>
     <span class="note">Ringkasan program bersifat umum — sesuaikan dengan kurikulum resmi sekolah.</span>
   </div>
@@ -516,6 +554,99 @@ footer b{font-family:var(--fh);color:#fff;font-size:1.2rem;display:block;margin-
 <footer><b>🌱 TK Pertiwi Bojonegoro</b>Jl. RA Kartini No. 2, Bojonegoro, Jawa Timur<br>© 2026 TK Pertiwi. Semua hak dilindungi.</footer>
 
 <style>
+/* ===== Tema 6: Portal Edukasi ===== */
+.infobar{display:none}
+html[data-theme="portal"] .infobar{display:flex;position:absolute;top:0;left:0;right:0;z-index:49;height:38px;align-items:center;justify-content:center;gap:14px;background:#0c2a52;color:#fff;font-size:.82rem;font-weight:700;padding:0 14px}
+.infobar .ib{background:var(--sun);color:#14213d;text-decoration:none;font-weight:800;border-radius:99px;padding:3px 14px}
+html[data-theme="portal"] .nav{top:38px;transition:top .25s,background .3s,box-shadow .3s,padding .3s}
+html[data-theme="portal"] .nav.solid{top:0}
+@media(max-width:1100px){html[data-theme="portal"] .links{top:104px}html[data-theme="portal"] .nav.solid .links{top:62px}}
+.infobar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:560px){.infobar span{font-size:.74rem}}
+@media(max-width:760px){html[data-theme="portal"] .layer.portal[data-speed=".5"]{display:none}}
+html[data-theme="portal"] .hero{height:94vh;min-height:720px}
+html[data-theme="portal"] .scroll-hint{display:none}
+html[data-theme="portal"] .hero-in{padding:140px clamp(20px,8vw,120px) 110px}
+html[data-theme="portal"] .hero h1{font-weight:700;letter-spacing:-.02em;font-size:clamp(2.2rem,5vw,3.9rem);max-width:15ch}
+html[data-theme="portal"] .hero .btns{display:none}
+html[data-theme="portal"] .edu-wrap{top:26%}
+html[data-theme="portal"] .edu-wrap .hero-card{position:relative;width:100%;height:100%;border:8px solid #fff;border-radius:30px;box-shadow:0 30px 70px rgba(5,40,100,.35)}
+@media(max-width:1060px){html[data-theme="portal"] .edu-wrap{display:none}}
+.wa-form,.wa-hint{display:none}
+html[data-theme="portal"] .wa-form{display:flex;align-items:center;gap:8px;background:#fff;border-radius:99px;padding:6px 6px 6px 22px;width:100%;max-width:30rem;box-shadow:0 14px 34px rgba(5,40,100,.3)}
+html[data-theme="portal"] .wa-hint{display:block;margin-top:10px;font-size:.82rem;opacity:.92;max-width:30rem;font-weight:600}
+.wa-form:focus-within{outline:3px solid var(--sun)}
+.wa-form input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-weight:700;font-size:1rem;color:#14213d;background:transparent}
+.wa-form input::placeholder{color:#8a94a8;font-weight:600}
+.wa-form button{flex:none;border:0;cursor:pointer;font:inherit;font-weight:800;background:var(--coral);color:#fff;padding:13px 20px;border-radius:99px;white-space:nowrap;box-shadow:0 4px 0 var(--coral-d)}
+.wa-form button:hover{background:var(--coral-d)}
+@media(max-width:480px){html[data-theme="portal"] .wa-form{flex-direction:column;align-items:stretch;border-radius:22px;padding:10px}.wa-form input{padding:8px 10px}.wa-form button{width:100%}}
+.cats-sec{display:none}
+html[data-theme="portal"] .cats-sec{display:block;position:relative;z-index:7;margin-top:-66px;padding-bottom:6px}
+html[data-theme="portal"] .stats{display:none}
+.catg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;background:#fff;border-radius:calc(var(--r)*1.3);padding:14px;box-shadow:0 24px 60px rgba(15,60,130,.22)}
+.cat{font:inherit;color:var(--ink);cursor:pointer;text-align:left;background:#fff;border:1.5px solid #dfe8f6;border-radius:var(--r);padding:16px 14px;display:flex;flex-direction:column;gap:4px;align-items:flex-start;transition:transform .25s,border-color .25s,box-shadow .25s}
+.cat:hover,.cat:focus-visible{transform:translateY(-5px);border-color:var(--c);box-shadow:0 14px 28px color-mix(in srgb,var(--c) 24%,transparent);outline:0}
+.cat .ci{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:1.5rem;background:color-mix(in srgb,var(--c) 15%,#fff);margin-bottom:6px}
+.cat b{font-family:var(--fh);font-weight:600;font-size:.98rem;line-height:1.25}
+.cat small{font-weight:800;font-size:.8rem;color:var(--c)}
+/* kartu program bisa diklik (semua tema) */
+.card[data-d]{cursor:pointer}
+.card[data-d]:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.card .more{display:inline-block;margin-top:12px;font-weight:800;font-size:.88rem;color:var(--teal)}
+/* kursor anak-anak (tema ceria saja, hanya untuk mouse) */
+.spk{position:fixed;pointer-events:none;z-index:300;font-size:var(--s,14px);color:var(--c,#ffc93c);line-height:1;margin:-.5em 0 0 -.5em;animation:spk .9s ease-out forwards;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+@keyframes spk{from{opacity:1;transform:translate(0,0) scale(1) rotate(0)}to{opacity:0;transform:translate(var(--dx,0),var(--dy,40px)) scale(.3) rotate(var(--rot,90deg))}}
+@media (hover:hover) and (pointer:fine){
+html:is([data-theme="pelangi"],[data-theme="senja"],[data-theme="edu"],[data-theme="portal"]){cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M16 2l4.2 8.6 9.5 1.4-6.9 6.7 1.6 9.4L16 23.6 7.6 28.1l1.6-9.4L2.3 12l9.5-1.4z' fill='%23ffc93c' stroke='%23e8590c' stroke-width='2' stroke-linejoin='round'/><circle cx='12.5' cy='15' r='1.7' fill='%2314213d'/><circle cx='19.5' cy='15' r='1.7' fill='%2314213d'/><path d='M12.5 19q3.5 3 7 0' stroke='%2314213d' stroke-width='1.6' fill='none' stroke-linecap='round'/></svg>") 16 16,auto}
+html:is([data-theme="pelangi"],[data-theme="senja"],[data-theme="edu"],[data-theme="portal"]) :is(a,button,[role="button"],.cat,.card[data-d],.gal figure,.sw-opt,.md-x,.lb){cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M16 28C4 20 3 11 9 7.5c3-1.8 6 0 7 2.5 1-2.5 4-4.3 7-2.5C29 11 28 20 16 28z' fill='%23f0508a' stroke='%23b0235c' stroke-width='2' stroke-linejoin='round'/><circle cx='12' cy='14' r='1.7' fill='%23fff'/><circle cx='20' cy='14' r='1.7' fill='%23fff'/><path d='M12.5 18.5q3.5 3.2 7 0' stroke='%23fff' stroke-width='1.7' fill='none' stroke-linecap='round'/></svg>") 16 16,pointer}
+html:is([data-theme="pelangi"],[data-theme="senja"],[data-theme="edu"],[data-theme="portal"]) input{cursor:text}
+}
+/* mata mengintip */
+.cat,.card[data-d]{position:relative}
+.eyes{position:absolute;top:-16px;right:22px;display:flex;gap:5px;pointer-events:none;opacity:0;transform:translateY(12px) scale(.5);transform-origin:50% 100%;transition:opacity .2s,transform .4s cubic-bezier(.34,1.8,.5,1);z-index:3}
+.eyes i{position:relative;width:22px;height:25px;border-radius:50%;background:#fff;border:2.5px solid #14213d;overflow:hidden;box-shadow:0 3px 6px rgba(0,0,0,.2);animation:blink 4.2s infinite}
+.eyes i:nth-child(2){animation-delay:.05s}
+.eyes b{position:absolute;left:50%;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:#14213d;transform:translate(var(--px,0px),var(--py,0px));transition:transform .09s}
+.eyes b::after{content:"";position:absolute;left:2px;top:2px;width:3.5px;height:3.5px;border-radius:50%;background:#fff}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.cat:hover .eyes,.cat:focus-visible .eyes,.cat.peek .eyes,.card[data-d]:hover .eyes,.card[data-d]:focus-visible .eyes,.card[data-d].peek .eyes{opacity:1;transform:none}
+.cat:active .eyes i,.card[data-d]:active .eyes i{animation:none;transform:scaleY(.12)}
+.cat:active{transform:translateY(-2px) scale(.97)}
+.cat:hover .ci,.card[data-d]:hover .ic{animation:wig .6s}
+@keyframes wig{25%{transform:rotate(-12deg) scale(1.12)}75%{transform:rotate(12deg) scale(1.12)}}
+/* jendela penjabaran */
+.md{position:fixed;inset:0;z-index:150;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(10,20,45,.58);backdrop-filter:blur(3px)}
+.md.open{display:flex}
+.md-card{position:relative;width:100%;max-width:580px;max-height:calc(100vh - 36px);overflow:auto;background:var(--card);color:var(--ink);border-radius:calc(var(--r)*1.2);padding:30px 28px 26px;border-top:8px solid var(--c,var(--teal));box-shadow:0 30px 80px rgba(0,0,0,.4);animation:mdu .3s}
+@keyframes mdu{from{opacity:0;transform:translateY(26px) scale(.97)}}
+.md-x{position:absolute;right:14px;top:16px;width:38px;height:38px;border-radius:50%;border:0;background:var(--mint);color:var(--ink);font-size:1.05rem;cursor:pointer}
+.md-x:hover{filter:brightness(.94)}
+.md-ic{width:62px;height:62px;border-radius:calc(var(--r)*.8);display:grid;place-items:center;font-size:2rem;background:color-mix(in srgb,var(--c,var(--teal)) 16%,#fff);margin-bottom:12px}
+.md-card h3{font-size:1.5rem;margin:0 40px 6px 0}
+.md-p{color:var(--muted);margin-bottom:16px}
+.md-l{list-style:none;padding:0;display:grid;gap:10px;margin-bottom:14px}
+.md-l li{display:flex;gap:12px;align-items:flex-start;background:var(--mint);border-radius:calc(var(--r)*.7);padding:12px 14px}
+.md-l .e{flex:none;font-size:1.5rem;line-height:1.3}
+.md-l strong{display:block;font-family:var(--fh);font-weight:600;font-size:.98rem}
+.md-l span{display:block;color:var(--muted);font-size:.92rem;line-height:1.5}
+.md-note{font-size:.8rem;color:var(--muted);margin-bottom:16px}
+.md-act{display:flex;flex-wrap:wrap;gap:10px}
+.md-act .btn{padding:12px 20px;font-size:.95rem}
+</style>
+<div class="md" id="md" role="dialog" aria-modal="true" aria-labelledby="mdT">
+  <div class="md-card">
+    <button type="button" class="md-x" id="mdX" aria-label="Tutup">✕</button>
+    <div class="md-ic" id="mdIc"></div>
+    <h3 id="mdT"></h3>
+    <p class="md-p" id="mdP"></p>
+    <ul class="md-l" id="mdL"></ul>
+    <p class="md-note" id="mdN"></p>
+    <div class="md-act"><a class="btn p" id="mdGo" href="#">Lihat bagian ini</a><a class="btn wa" data-wa href="https://wa.me/12345678" target="_blank" rel="noopener">💬 Tanya via WhatsApp</a></div>
+  </div>
+</div>
+
+<style>
 .sw-wrap{position:fixed;right:16px;bottom:16px;z-index:80;font-family:'Nunito',sans-serif}
 .sw-btn{display:flex;align-items:center;gap:8px;border:0;cursor:pointer;background:#fff;color:#1f3a3d;font-weight:800;font-size:.9rem;padding:11px 16px;border-radius:99px;box-shadow:0 8px 28px rgba(0,0,0,.28)}
 .sw-panel{display:none;position:absolute;right:0;bottom:56px;width:236px;background:#fff;color:#1f3a3d;border-radius:18px;padding:10px;box-shadow:0 18px 50px rgba(0,0,0,.32)}
@@ -533,6 +664,7 @@ footer b{font-family:var(--fh);color:#fff;font-size:1.2rem;display:block;margin-
     <button class="sw-opt" data-t="senja" aria-pressed="false"><span class="sw-dots"><i style="background:#7b5ea7"></i><i style="background:#e0708f"></i><i style="background:#ffd9a0"></i></span>Langit Senja</button>
     <button class="sw-opt" data-t="elegan" aria-pressed="false"><span class="sw-dots"><i style="background:#1b2a4a"></i><i style="background:#c9a24b"></i><i style="background:#dce6f5"></i></span>Elegan Profesional</button>
     <button class="sw-opt" data-t="edu" aria-pressed="false"><span class="sw-dots"><i style="background:#3b5bdb"></i><i style="background:#e8590c"></i><i style="background:#ffc93c"></i></span>Edu Modern</button>
+    <button class="sw-opt" data-t="portal" aria-pressed="false"><span class="sw-dots"><i style="background:#1b86d9"></i><i style="background:#e8590c"></i><i style="background:#ffc93c"></i></span>Portal Edukasi</button>
     <button class="sw-opt" data-t="resmi" aria-pressed="false"><span class="sw-dots"><i style="background:#7a1f2b"></i><i style="background:#c9a24b"></i><i style="background:#efe9df"></i></span>Resmi Institusi</button>
   </div>
   <button class="sw-btn" id="swBtn" aria-expanded="false" aria-controls="swPanel">🎨 Tema</button>
@@ -557,7 +689,7 @@ footer b{font-family:var(--fh);color:#fff;font-size:1.2rem;display:block;margin-
     if(save){try{localStorage.setItem('tk-pertiwi-theme',t)}catch(e){}}
   }
   var saved=null;try{saved=localStorage.getItem('tk-pertiwi-theme')}catch(e){}
-  if(saved&&['pelangi','senja','elegan','resmi','edu'].indexOf(saved)>-1)setTheme(saved,false);
+  if(saved&&['pelangi','senja','elegan','resmi','edu','portal'].indexOf(saved)>-1)setTheme(saved,false);
   swBtn.addEventListener('click',function(){var o=swPanel.classList.toggle('open');swBtn.setAttribute('aria-expanded',o)});
   opts.forEach(function(o){o.addEventListener('click',function(){setTheme(o.dataset.t,true)})});
   document.addEventListener('click',function(e){if(!e.target.closest('.sw-wrap')){swPanel.classList.remove('open');swBtn.setAttribute('aria-expanded','false')}});
@@ -594,6 +726,119 @@ footer b{font-family:var(--fh);color:#fff;font-size:1.2rem;display:block;margin-
   addEventListener('resize',update);update();
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
   document.querySelectorAll('.reveal').forEach(function(el,i){el.style.transitionDelay=(i%4)*90+'ms';io.observe(el)});
+
+  /* form nama -> WhatsApp */
+  var wf=document.getElementById('waForm');
+  if(wf)wf.addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=document.getElementById('waName').value.trim();
+    var txt=n?'Halo TK Pertiwi, saya '+n+', ingin bertanya tentang pendaftaran.':WA_TEXT;
+    window.open('https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(txt),'_blank','noopener');
+  });
+
+  /* penjabaran kartu */
+  var CONTOH='Contoh kegiatan umum — sesuaikan dengan program resmi sekolah.';
+  var DET={
+   program:{ic:'📚',c:'--p1',t:'Program Belajar',p:'Kegiatan belajar dirancang agar anak berkembang utuh pada enam aspek berikut.',go:['#program','Lihat semua program'],n:'Ringkasan umum — sesuaikan dengan kurikulum resmi sekolah.',
+    i:[['🕌','Nilai Agama & Moral','Doa harian, adab, dan kebiasaan baik.'],['🔤','Bahasa & Literasi','Mengenal huruf, bercerita, dan menyukai buku.'],['🔢','Kognitif & Numerasi','Berhitung, mengenal bentuk dan warna.'],['🤸','Motorik & Jasmani','Senam, permainan gerak, dan melatih otot halus.'],['🎨','Seni & Kreativitas','Menggambar, mewarnai, dan bernyanyi.'],['🤝','Sosial & Emosional','Bekerja sama dan mengelola perasaan.']]},
+   kegiatan:{ic:'🎨',c:'--p2',t:'Kegiatan Harian',p:'Contoh alur satu hari di sekolah: runtut, ceria, dan tidak membosankan.',go:['#kegiatan','Lihat alur harian'],n:'Alur contoh — jadwal sebenarnya dapat disesuaikan.',
+    i:[['👋','Pagi · Menyambut & Berdoa','Salam, doa, dan bernyanyi bersama.'],['🧠','Inti · Belajar Bermain','Kegiatan sentra dan tematik sesuai tema pekan itu.'],['🍎','Istirahat · Makan & Bermain','Makan bekal dan bermain bebas bersama teman.'],['📖','Penutup · Bercerita & Pulang','Refleksi, doa, dan salam pulang.']]},
+   galeri:{ic:'📷',c:'--p3',t:'Galeri Foto',p:'Tempat melihat suasana sekolah: gedung, ruang kelas, dan area bermain.',go:['#galeri','Buka galeri'],n:'Saat ini masih berupa ilustrasi sementara. Foto asli sekolah akan menyusul.',
+    i:[['🏫','Gedung sekolah','Tampak depan TK Pertiwi di Jl. RA Kartini.'],['🎒','Ruang kelas','Suasana tempat anak belajar setiap hari.'],['🎠','Sarana bermain','Area bermain tempat anak bergerak dan bersosialisasi.']]},
+   fasilitas:{ic:'🏫',c:'--p4',t:'Fasilitas',p:'Ruang belajar dan bermain yang nyaman agar anak merasa aman setiap hari.',go:['#fasilitas','Lihat fasilitas'],n:'Daftar fasilitas contoh — mohon konfirmasi dengan pihak sekolah.',
+    i:[['🏫','Ruang Kelas','Ruang cerah dengan sudut belajar tematik.'],['🎠','Area Bermain','Tempat bermain luar ruang untuk bergerak bebas.'],['📚','Pojok Baca','Koleksi buku cerita bergambar.'],['🧼','Sanitasi Bersih','Toilet dan tempat cuci tangan ramah anak.']]},
+   daftar:{ic:'📝',c:'--p5',t:'Pendaftaran',p:'Langkah umum pendaftaran siswa baru.',go:['#daftar','Lihat cara mendaftar'],n:'Untuk syarat, jadwal, dan biaya yang berlaku, silakan hubungi sekolah langsung.',
+    i:[['1️⃣','Datang & Bertanya','Kunjungi sekolah atau hubungi kami untuk informasi terbaru.'],['2️⃣','Lengkapi Berkas','Siapkan dokumen anak sesuai persyaratan sekolah.'],['3️⃣','Isi Formulir','Orang tua mengisi data pendaftaran peserta didik.'],['4️⃣','Mulai Belajar','Anak mengenal kelas, guru, dan teman barunya.']]},
+   'p-agama':{ic:'🕌',c:'--p1',t:'Nilai Agama & Moral',p:'Menanamkan kebiasaan baik sejak dini lewat pembiasaan sehari-hari.',n:CONTOH,
+    i:[['🙏','Doa harian','Berdoa sebelum dan sesudah kegiatan.'],['🤲','Adab sehari-hari','Salam, terima kasih, minta tolong, dan mengantre.'],['🌱','Kebiasaan baik','Jujur, berbagi, dan menjaga kebersihan.']]},
+   'p-bahasa':{ic:'🔤',c:'--p2',t:'Bahasa & Literasi',p:'Anak mengenal bahasa dan huruf dengan cara yang menyenangkan.',n:CONTOH,
+    i:[['📖','Bercerita','Mendengarkan dan menceritakan kembali cerita bergambar.'],['🔤','Mengenal huruf','Huruf dikenalkan lewat lagu dan permainan.'],['🗣️','Berani berbicara','Berlatih mengungkapkan ide dan perasaan.']]},
+   'p-kognitif':{ic:'🔢',c:'--p3',t:'Kognitif & Numerasi',p:'Melatih cara berpikir anak melalui benda dan permainan nyata.',n:CONTOH,
+    i:[['🔢','Berhitung','Menghitung benda di sekitar secara sederhana.'],['🔷','Bentuk & warna','Mengelompokkan benda menurut bentuk dan warna.'],['🧩','Memecahkan masalah','Bermain puzzle dan permainan menyusun.']]},
+   'p-motorik':{ic:'🤸',c:'--p4',t:'Motorik & Jasmani',p:'Mengembangkan gerak kasar dan keterampilan tangan anak.',n:CONTOH,
+    i:[['🤸','Senam & gerak','Senam ceria dan permainan di luar ruangan.'],['✂️','Menggunting','Melatih otot halus jari dan koordinasi mata-tangan.'],['📿','Meronce','Menyusun manik-manik menjadi rangkaian.']]},
+   'p-seni':{ic:'🎨',c:'--p5',t:'Seni & Kreativitas',p:'Memberi ruang anak untuk berekspresi dan berkarya.',n:CONTOH,
+    i:[['🖍️','Menggambar & mewarnai','Mengekspresikan ide lewat warna dan garis.'],['🎵','Bernyanyi','Bernyanyi bersama dan mengenal irama.'],['♻️','Berkarya','Membuat karya dari bahan di sekitar.']]},
+   'p-sosial':{ic:'🤝',c:'--p6',t:'Sosial & Emosional',p:'Belajar bergaul, memahami perasaan, dan percaya diri.',n:CONTOH,
+    i:[['👫','Bekerja sama','Bermain dan menyelesaikan tugas bersama teman.'],['😊','Mengenal perasaan','Mengenali dan menyampaikan perasaan dengan baik.'],['🎤','Percaya diri','Berani tampil di depan teman.']]}
+  };
+  var md=document.getElementById('md'),mdL=document.getElementById('mdL'),mdGo=document.getElementById('mdGo'),lastFocus=null;
+  function openMd(k,from){
+    var d=DET[k];if(!d)return;
+    lastFocus=from||document.activeElement;
+    md.querySelector('.md-card').style.setProperty('--c','var('+d.c+')');
+    document.getElementById('mdIc').textContent=d.ic;
+    document.getElementById('mdT').textContent=d.t;
+    document.getElementById('mdP').textContent=d.p;
+    document.getElementById('mdN').textContent=d.n||'';
+    mdL.textContent='';
+    d.i.forEach(function(r){
+      var li=document.createElement('li'),e=document.createElement('div'),w=document.createElement('div'),a=document.createElement('strong'),b=document.createElement('span');
+      e.className='e';e.textContent=r[0];a.textContent=r[1];b.textContent=r[2];
+      w.appendChild(a);w.appendChild(b);li.appendChild(e);li.appendChild(w);mdL.appendChild(li);
+    });
+    if(d.go){mdGo.style.display='';mdGo.setAttribute('href',d.go[0]);mdGo.textContent=d.go[1]}else{mdGo.style.display='none'}
+    md.classList.add('open');document.body.style.overflow='hidden';
+    document.getElementById('mdX').focus();
+  }
+  function closeMd(){
+    if(!md.classList.contains('open'))return;
+    md.classList.remove('open');document.body.style.overflow='';
+    if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});
+  }
+  document.querySelectorAll('.card[data-d]').forEach(function(c){
+    c.setAttribute('tabindex','0');c.setAttribute('role','button');
+    var m=document.createElement('span');m.className='more';m.textContent='Lihat detail ›';c.appendChild(m);
+  });
+  document.querySelectorAll('[data-d]').forEach(function(c){
+    c.addEventListener('click',function(){openMd(c.dataset.d,c)});
+    c.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&c.tagName!=='BUTTON'){e.preventDefault();openMd(c.dataset.d,c)}});
+  });
+  md.addEventListener('click',function(e){if(e.target===md)closeMd()});
+  document.getElementById('mdX').addEventListener('click',closeMd);
+  mdGo.addEventListener('click',function(){lastFocus=null;closeMd()});
+  md.querySelector('[data-wa]').addEventListener('click',function(){});
+  /* mata yang mengikuti kursor */
+  document.querySelectorAll('.cat,.card[data-d]').forEach(function(h){
+    var e=document.createElement('span');e.className='eyes';e.setAttribute('aria-hidden','true');
+    e.innerHTML='<i><b></b></i><i><b></b></i>';h.appendChild(e);
+    function look(x,y){
+      var r=e.getBoundingClientRect(),dx=x-(r.left+r.width/2),dy=y-(r.top+r.height/2),d=Math.sqrt(dx*dx+dy*dy)||1,m=Math.min(4.5,d/10);
+      h.style.setProperty('--px',(dx/d*m).toFixed(1)+'px');h.style.setProperty('--py',(dy/d*m).toFixed(1)+'px');
+    }
+    h.addEventListener('pointerenter',function(ev){look(ev.clientX,ev.clientY)});
+    h.addEventListener('pointermove',function(ev){look(ev.clientX,ev.clientY)});
+    h.addEventListener('pointerleave',function(){h.style.setProperty('--px','0px');h.style.setProperty('--py','0px');h.classList.remove('peek')});
+    h.addEventListener('pointerdown',function(ev){look(ev.clientX,ev.clientY);if(ev.pointerType!=='mouse'){h.classList.add('peek');setTimeout(function(){h.classList.remove('peek')},900)}});
+  });
+  /* percikan bintang di belakang kursor */
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduce){
+    var COLS=['#ffc93c','#ff7a59','#2fb67c','#8b5cf6','#f0508a','#1b86d9'],lx=-99,ly=-99,alive=0;
+    var isKid=function(){return ['pelangi','senja','edu','portal'].indexOf(root.getAttribute('data-theme'))>-1};
+    var rnd=function(a,b){return a+Math.random()*(b-a)};
+    var spark=function(x,y,dx,dy,dur){
+      if(alive>50)return;alive++;
+      var el=document.createElement('span');el.className='spk';el.textContent=Math.random()<.6?'★':'●';
+      el.style.left=x+'px';el.style.top=y+'px';
+      el.style.setProperty('--c',COLS[Math.floor(Math.random()*COLS.length)]);
+      el.style.setProperty('--s',rnd(10,19).toFixed(0)+'px');
+      el.style.setProperty('--dx',dx.toFixed(0)+'px');el.style.setProperty('--dy',dy.toFixed(0)+'px');
+      el.style.setProperty('--rot',rnd(-200,200).toFixed(0)+'deg');
+      el.style.animationDuration=dur+'s';
+      el.addEventListener('animationend',function(){el.remove();alive--});
+      document.body.appendChild(el);
+    };
+    addEventListener('pointermove',function(e){
+      if(e.pointerType!=='mouse'||!isKid())return;
+      var dx=e.clientX-lx,dy=e.clientY-ly;if(dx*dx+dy*dy<24*24)return;
+      lx=e.clientX;ly=e.clientY;spark(lx,ly,rnd(-18,18),rnd(26,52),.9);
+    },{passive:true});
+    addEventListener('pointerdown',function(e){
+      if(e.pointerType!=='mouse'||!isKid())return;
+      for(var i=0;i<10;i++){var a=i/10*Math.PI*2+rnd(-.2,.2),d=rnd(30,64);spark(e.clientX,e.clientY,Math.cos(a)*d,Math.sin(a)*d,.7)}
+    },{passive:true});
+  }
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMd()});
 })();
 </script>
 </body>
