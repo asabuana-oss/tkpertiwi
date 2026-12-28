@@ -397,6 +397,8 @@ html[data-theme="edu"] .only-edu{display:block}
 .gal figure.noimg img{display:none}
 .gal figure.noimg .ph{display:block}
 @media(max-width:760px){.gal{grid-template-columns:1fr;grid-template-rows:none;height:auto}.gal figure,.gal figure:first-child{grid-row:auto;aspect-ratio:4/3}}
+.gal.flex{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));grid-template-rows:none;height:auto}
+.gal.flex figure,.gal.flex figure:first-child{grid-row:auto;aspect-ratio:4/3}
 .lb{position:fixed;inset:0;z-index:200;background:rgba(10,10,10,.88);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
 .lb.open{display:flex}
 .lb img{max-width:100%;max-height:100%;border-radius:8px}
@@ -443,7 +445,7 @@ html[data-theme="edu"] .only-edu{display:block}
 <rect x="556" y="200" width="12" height="60" fill="#8a5a36"/><circle cx="562" cy="188" r="38" fill="#4fae78"/>
 <g fill="#ff7a8a"><circle cx="40" cy="330" r="6"/><circle cx="62" cy="340" r="6"/><circle cx="520" cy="338" r="6"/></g></svg></div><figcaption>Sarana bermain · ilustrasi</figcaption></figure>
     </div>
-    <p style="margin-top:14px"><span class="note">Gambar sementara berupa ilustrasi. Foto asli sekolah akan menyusul.</span></p>
+    <p id="galNote" style="margin-top:14px"><span class="note">Gambar sementara berupa ilustrasi. Foto asli sekolah akan menyusul.</span></p>
   </div>
 </section>
 <div class="lb" id="lb" role="dialog" aria-label="Foto diperbesar"><img id="lbImg" alt=""></div>
@@ -674,6 +676,78 @@ html:is([data-theme="pelangi"],[data-theme="senja"],[data-theme="edu"],[data-the
 (function(){
   var WA_NUMBER='12345678';
   var WA_TEXT='Halo TK Pertiwi, saya ingin bertanya tentang pendaftaran.';
+  var CONTOH='Contoh kegiatan umum — sesuaikan dengan program resmi sekolah.';
+  var DET={
+   program:{ic:'📚',c:'--p1',t:'Program Belajar',p:'Kegiatan belajar dirancang agar anak berkembang utuh pada enam aspek berikut.',go:['#program','Lihat semua program'],n:'Ringkasan umum — sesuaikan dengan kurikulum resmi sekolah.',
+    i:[['🕌','Nilai Agama & Moral','Doa harian, adab, dan kebiasaan baik.'],['🔤','Bahasa & Literasi','Mengenal huruf, bercerita, dan menyukai buku.'],['🔢','Kognitif & Numerasi','Berhitung, mengenal bentuk dan warna.'],['🤸','Motorik & Jasmani','Senam, permainan gerak, dan melatih otot halus.'],['🎨','Seni & Kreativitas','Menggambar, mewarnai, dan bernyanyi.'],['🤝','Sosial & Emosional','Bekerja sama dan mengelola perasaan.']]},
+   kegiatan:{ic:'🎨',c:'--p2',t:'Kegiatan Harian',p:'Contoh alur satu hari di sekolah: runtut, ceria, dan tidak membosankan.',go:['#kegiatan','Lihat alur harian'],n:'Alur contoh — jadwal sebenarnya dapat disesuaikan.',
+    i:[['👋','Pagi · Menyambut & Berdoa','Salam, doa, dan bernyanyi bersama.'],['🧠','Inti · Belajar Bermain','Kegiatan sentra dan tematik sesuai tema pekan itu.'],['🍎','Istirahat · Makan & Bermain','Makan bekal dan bermain bebas bersama teman.'],['📖','Penutup · Bercerita & Pulang','Refleksi, doa, dan salam pulang.']]},
+   galeri:{ic:'📷',c:'--p3',t:'Galeri Foto',p:'Tempat melihat suasana sekolah: gedung, ruang kelas, dan area bermain.',go:['#galeri','Buka galeri'],n:'Saat ini masih berupa ilustrasi sementara. Foto asli sekolah akan menyusul.',
+    i:[['🏫','Gedung sekolah','Tampak depan TK Pertiwi di Jl. RA Kartini.'],['🎒','Ruang kelas','Suasana tempat anak belajar setiap hari.'],['🎠','Sarana bermain','Area bermain tempat anak bergerak dan bersosialisasi.']]},
+   fasilitas:{ic:'🏫',c:'--p4',t:'Fasilitas',p:'Ruang belajar dan bermain yang nyaman agar anak merasa aman setiap hari.',go:['#fasilitas','Lihat fasilitas'],n:'Daftar fasilitas contoh — mohon konfirmasi dengan pihak sekolah.',
+    i:[['🏫','Ruang Kelas','Ruang cerah dengan sudut belajar tematik.'],['🎠','Area Bermain','Tempat bermain luar ruang untuk bergerak bebas.'],['📚','Pojok Baca','Koleksi buku cerita bergambar.'],['🧼','Sanitasi Bersih','Toilet dan tempat cuci tangan ramah anak.']]},
+   daftar:{ic:'📝',c:'--p5',t:'Pendaftaran',p:'Langkah umum pendaftaran siswa baru.',go:['#daftar','Lihat cara mendaftar'],n:'Untuk syarat, jadwal, dan biaya yang berlaku, silakan hubungi sekolah langsung.',
+    i:[['1️⃣','Datang & Bertanya','Kunjungi sekolah atau hubungi kami untuk informasi terbaru.'],['2️⃣','Lengkapi Berkas','Siapkan dokumen anak sesuai persyaratan sekolah.'],['3️⃣','Isi Formulir','Orang tua mengisi data pendaftaran peserta didik.'],['4️⃣','Mulai Belajar','Anak mengenal kelas, guru, dan teman barunya.']]},
+   'p-agama':{ic:'🕌',c:'--p1',t:'Nilai Agama & Moral',p:'Menanamkan kebiasaan baik sejak dini lewat pembiasaan sehari-hari.',n:CONTOH,
+    i:[['🙏','Doa harian','Berdoa sebelum dan sesudah kegiatan.'],['🤲','Adab sehari-hari','Salam, terima kasih, minta tolong, dan mengantre.'],['🌱','Kebiasaan baik','Jujur, berbagi, dan menjaga kebersihan.']]},
+   'p-bahasa':{ic:'🔤',c:'--p2',t:'Bahasa & Literasi',p:'Anak mengenal bahasa dan huruf dengan cara yang menyenangkan.',n:CONTOH,
+    i:[['📖','Bercerita','Mendengarkan dan menceritakan kembali cerita bergambar.'],['🔤','Mengenal huruf','Huruf dikenalkan lewat lagu dan permainan.'],['🗣️','Berani berbicara','Berlatih mengungkapkan ide dan perasaan.']]},
+   'p-kognitif':{ic:'🔢',c:'--p3',t:'Kognitif & Numerasi',p:'Melatih cara berpikir anak melalui benda dan permainan nyata.',n:CONTOH,
+    i:[['🔢','Berhitung','Menghitung benda di sekitar secara sederhana.'],['🔷','Bentuk & warna','Mengelompokkan benda menurut bentuk dan warna.'],['🧩','Memecahkan masalah','Bermain puzzle dan permainan menyusun.']]},
+   'p-motorik':{ic:'🤸',c:'--p4',t:'Motorik & Jasmani',p:'Mengembangkan gerak kasar dan keterampilan tangan anak.',n:CONTOH,
+    i:[['🤸','Senam & gerak','Senam ceria dan permainan di luar ruangan.'],['✂️','Menggunting','Melatih otot halus jari dan koordinasi mata-tangan.'],['📿','Meronce','Menyusun manik-manik menjadi rangkaian.']]},
+   'p-seni':{ic:'🎨',c:'--p5',t:'Seni & Kreativitas',p:'Memberi ruang anak untuk berekspresi dan berkarya.',n:CONTOH,
+    i:[['🖍️','Menggambar & mewarnai','Mengekspresikan ide lewat warna dan garis.'],['🎵','Bernyanyi','Bernyanyi bersama dan mengenal irama.'],['♻️','Berkarya','Membuat karya dari bahan di sekitar.']]},
+   'p-sosial':{ic:'🤝',c:'--p6',t:'Sosial & Emosional',p:'Belajar bergaul, memahami perasaan, dan percaya diri.',n:CONTOH,
+    i:[['👫','Bekerja sama','Bermain dan menyelesaikan tugas bersama teman.'],['😊','Mengenal perasaan','Mengenali dan menyampaikan perasaan dengan baik.'],['🎤','Percaya diri','Berani tampil di depan teman.']]}
+  };
+
+  var K0=null;
+  function arr(x){return Array.isArray(x)&&x.length?x:null}
+  function mk(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  function okImg(p){return typeof p==='string'&&/^img\/[A-Za-z0-9_.\-\/]+$/.test(p)&&p.indexOf('..')<0}
+  function applyContent(K){
+    var u=K.umum||{},be=K.beranda||{},q=function(x){return document.querySelector(x)};
+    if(u.wa){var w=String(u.wa).replace(/\D/g,'');if(w.charAt(0)==='0')w='62'+w.slice(1);if(w)WA_NUMBER=w}
+    if(u.waTeks)WA_TEXT=String(u.waTeks);
+    var sp=document.querySelectorAll('#kontak .panel .row span');
+    if(u.alamat&&sp[0])sp[0].textContent=u.alamat;
+    if(u.jam&&sp[2])sp[2].textContent=u.jam;
+    if(be.pill)q('.hero .pill').textContent=be.pill;
+    if(be.judul){var h=q('.hero h1');h.textContent='';String(be.judul).split('*').forEach(function(part,i){if(!part)return;if(i%2){h.appendChild(mk('em',null,part))}else{h.appendChild(document.createTextNode(part))}})}
+    if(be.sub)q('.hero-in > p').textContent=be.sub;
+    var P=arr(K.program);
+    if(P){var c=q('#program .cards');c.textContent='';
+      DET.program.i=[];
+      P.forEach(function(p,i){
+        var d=mk('div','card reveal');d.setAttribute('data-d','p-'+i);
+        d.appendChild(mk('div','ic',p.ic||'⭐'));d.appendChild(mk('h3',null,p.t||''));d.appendChild(mk('p',null,p.d||''));c.appendChild(d);
+        DET['p-'+i]={ic:p.ic||'⭐',c:'--p'+(i%6+1),t:p.t||'',p:p.p||p.d||'',n:CONTOH,i:(p.items&&p.items.length?p.items:[[p.ic||'⭐',p.t||'',p.d||'']])};
+        DET.program.i.push([p.ic||'⭐',p.t||'',p.d||'']);
+      });}
+    var G=arr(K.kegiatan);
+    if(G){var c=q('#kegiatan .day');c.textContent='';DET.kegiatan.i=[];
+      G.forEach(function(k){var d=mk('div','step reveal');d.appendChild(mk('div','t2',k.w||''));d.appendChild(mk('div','dot',k.ic||'⭐'));d.appendChild(mk('h3',null,k.t||''));d.appendChild(mk('p',null,k.d||''));c.appendChild(d);
+        DET.kegiatan.i.push([k.ic||'⭐',(k.w?k.w+' · ':'')+(k.t||''),k.d||'']);});}
+    var F=arr(K.fasilitas);
+    if(F){var c=q('#fasilitas .fgrid');c.textContent='';DET.fasilitas.i=[];
+      F.forEach(function(f){var d=mk('div','f reveal');d.appendChild(mk('b',null,f.ic||'⭐'));d.appendChild(mk('h3',null,f.t||''));d.appendChild(mk('p',null,f.d||''));c.appendChild(d);
+        DET.fasilitas.i.push([f.ic||'⭐',f.t||'',f.d||'']);});}
+    var D=arr(K.daftar);
+    if(D){var c=q('#daftar .steps');c.textContent='';DET.daftar.i=[];var nm=['1️⃣','2️⃣','3️⃣','4️⃣','5️⃣','6️⃣','7️⃣','8️⃣','9️⃣'];
+      D.forEach(function(s,i){var d=mk('div','sp reveal');d.appendChild(mk('h3',null,s.t||''));d.appendChild(mk('p',null,s.d||''));c.appendChild(d);
+        DET.daftar.i.push([nm[i]||'🔹',s.t||'',s.d||'']);});}
+    var L=arr(K.galeri);
+    if(L){var g=q('#galeri .gal'),PH=[].map.call(g.querySelectorAll('.ph'),function(e){return e.innerHTML});
+      g.textContent='';g.classList.toggle('flex',L.length!==3);DET.galeri.i=[];
+      L.forEach(function(p,i){
+        var f=mk('figure','reveal'),im=document.createElement('img');
+        if(okImg(p.src))im.src=p.src;im.alt=p.alt||p.cap||'';im.setAttribute('data-speed','.07');im.loading='lazy';
+        var ph=mk('div','ph');ph.innerHTML=PH[((p.ph!=null?p.ph:i)%PH.length+PH.length)%PH.length]||'';
+        f.appendChild(im);f.appendChild(ph);f.appendChild(mk('figcaption',null,p.cap||''));g.appendChild(f);
+        DET.galeri.i.push(['📷',p.cap||('Foto '+(i+1)),p.alt||'']);});}
+  }
+  function init(K){
   document.querySelectorAll('[data-wa]').forEach(function(a){
     a.href='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(WA_TEXT);
     if(a.classList.contains('walink'))a.textContent=WA_NUMBER;
@@ -689,19 +763,24 @@ html:is([data-theme="pelangi"],[data-theme="senja"],[data-theme="edu"],[data-the
     if(save){try{localStorage.setItem('tk-pertiwi-theme',t)}catch(e){}}
   }
   var saved=null;try{saved=localStorage.getItem('tk-pertiwi-theme')}catch(e){}
-  if(saved&&['pelangi','senja','elegan','resmi','edu','portal'].indexOf(saved)>-1)setTheme(saved,false);
+  var TH=['pelangi','senja','elegan','resmi','edu','portal'],T=(K&&K.tema)||{};
+  if(T.aktif&&TH.indexOf(T.aktif)>-1)setTheme(T.aktif,false);
+  if(T.tombol===false){var swW=document.querySelector('.sw-wrap');if(swW)swW.style.display='none'}
+  else if(saved&&TH.indexOf(saved)>-1)setTheme(saved,false);
   swBtn.addEventListener('click',function(){var o=swPanel.classList.toggle('open');swBtn.setAttribute('aria-expanded',o)});
   opts.forEach(function(o){o.addEventListener('click',function(){setTheme(o.dataset.t,true)})});
   document.addEventListener('click',function(e){if(!e.target.closest('.sw-wrap')){swPanel.classList.remove('open');swBtn.setAttribute('aria-expanded','false')}});
 
+  function upNote(){var n=document.getElementById('galNote');if(!n)return;var all=[].every.call(document.querySelectorAll('.gal figure'),function(f){var i=f.querySelector('img');return i&&i.complete&&i.naturalWidth>0});n.style.display=all?'none':''}
   var lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg');
   document.querySelectorAll('.gal figure').forEach(function(f){
     var im=f.querySelector('img');
-    function miss(){f.classList.add('noimg')}
-    im.addEventListener('error',miss);
+    function miss(){f.classList.add('noimg');upNote()}
+    im.addEventListener('error',miss);im.addEventListener('load',upNote);
     if(im.complete&&im.naturalWidth===0)miss();
     f.addEventListener('click',function(){if(f.classList.contains('noimg'))return;lbImg.src=im.src;lbImg.alt=im.alt;lb.classList.add('open')});
   });
+  upNote();
   lb.addEventListener('click',function(){lb.classList.remove('open')});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('open')});
 
@@ -737,31 +816,6 @@ html:is([data-theme="pelangi"],[data-theme="senja"],[data-theme="edu"],[data-the
   });
 
   /* penjabaran kartu */
-  var CONTOH='Contoh kegiatan umum — sesuaikan dengan program resmi sekolah.';
-  var DET={
-   program:{ic:'📚',c:'--p1',t:'Program Belajar',p:'Kegiatan belajar dirancang agar anak berkembang utuh pada enam aspek berikut.',go:['#program','Lihat semua program'],n:'Ringkasan umum — sesuaikan dengan kurikulum resmi sekolah.',
-    i:[['🕌','Nilai Agama & Moral','Doa harian, adab, dan kebiasaan baik.'],['🔤','Bahasa & Literasi','Mengenal huruf, bercerita, dan menyukai buku.'],['🔢','Kognitif & Numerasi','Berhitung, mengenal bentuk dan warna.'],['🤸','Motorik & Jasmani','Senam, permainan gerak, dan melatih otot halus.'],['🎨','Seni & Kreativitas','Menggambar, mewarnai, dan bernyanyi.'],['🤝','Sosial & Emosional','Bekerja sama dan mengelola perasaan.']]},
-   kegiatan:{ic:'🎨',c:'--p2',t:'Kegiatan Harian',p:'Contoh alur satu hari di sekolah: runtut, ceria, dan tidak membosankan.',go:['#kegiatan','Lihat alur harian'],n:'Alur contoh — jadwal sebenarnya dapat disesuaikan.',
-    i:[['👋','Pagi · Menyambut & Berdoa','Salam, doa, dan bernyanyi bersama.'],['🧠','Inti · Belajar Bermain','Kegiatan sentra dan tematik sesuai tema pekan itu.'],['🍎','Istirahat · Makan & Bermain','Makan bekal dan bermain bebas bersama teman.'],['📖','Penutup · Bercerita & Pulang','Refleksi, doa, dan salam pulang.']]},
-   galeri:{ic:'📷',c:'--p3',t:'Galeri Foto',p:'Tempat melihat suasana sekolah: gedung, ruang kelas, dan area bermain.',go:['#galeri','Buka galeri'],n:'Saat ini masih berupa ilustrasi sementara. Foto asli sekolah akan menyusul.',
-    i:[['🏫','Gedung sekolah','Tampak depan TK Pertiwi di Jl. RA Kartini.'],['🎒','Ruang kelas','Suasana tempat anak belajar setiap hari.'],['🎠','Sarana bermain','Area bermain tempat anak bergerak dan bersosialisasi.']]},
-   fasilitas:{ic:'🏫',c:'--p4',t:'Fasilitas',p:'Ruang belajar dan bermain yang nyaman agar anak merasa aman setiap hari.',go:['#fasilitas','Lihat fasilitas'],n:'Daftar fasilitas contoh — mohon konfirmasi dengan pihak sekolah.',
-    i:[['🏫','Ruang Kelas','Ruang cerah dengan sudut belajar tematik.'],['🎠','Area Bermain','Tempat bermain luar ruang untuk bergerak bebas.'],['📚','Pojok Baca','Koleksi buku cerita bergambar.'],['🧼','Sanitasi Bersih','Toilet dan tempat cuci tangan ramah anak.']]},
-   daftar:{ic:'📝',c:'--p5',t:'Pendaftaran',p:'Langkah umum pendaftaran siswa baru.',go:['#daftar','Lihat cara mendaftar'],n:'Untuk syarat, jadwal, dan biaya yang berlaku, silakan hubungi sekolah langsung.',
-    i:[['1️⃣','Datang & Bertanya','Kunjungi sekolah atau hubungi kami untuk informasi terbaru.'],['2️⃣','Lengkapi Berkas','Siapkan dokumen anak sesuai persyaratan sekolah.'],['3️⃣','Isi Formulir','Orang tua mengisi data pendaftaran peserta didik.'],['4️⃣','Mulai Belajar','Anak mengenal kelas, guru, dan teman barunya.']]},
-   'p-agama':{ic:'🕌',c:'--p1',t:'Nilai Agama & Moral',p:'Menanamkan kebiasaan baik sejak dini lewat pembiasaan sehari-hari.',n:CONTOH,
-    i:[['🙏','Doa harian','Berdoa sebelum dan sesudah kegiatan.'],['🤲','Adab sehari-hari','Salam, terima kasih, minta tolong, dan mengantre.'],['🌱','Kebiasaan baik','Jujur, berbagi, dan menjaga kebersihan.']]},
-   'p-bahasa':{ic:'🔤',c:'--p2',t:'Bahasa & Literasi',p:'Anak mengenal bahasa dan huruf dengan cara yang menyenangkan.',n:CONTOH,
-    i:[['📖','Bercerita','Mendengarkan dan menceritakan kembali cerita bergambar.'],['🔤','Mengenal huruf','Huruf dikenalkan lewat lagu dan permainan.'],['🗣️','Berani berbicara','Berlatih mengungkapkan ide dan perasaan.']]},
-   'p-kognitif':{ic:'🔢',c:'--p3',t:'Kognitif & Numerasi',p:'Melatih cara berpikir anak melalui benda dan permainan nyata.',n:CONTOH,
-    i:[['🔢','Berhitung','Menghitung benda di sekitar secara sederhana.'],['🔷','Bentuk & warna','Mengelompokkan benda menurut bentuk dan warna.'],['🧩','Memecahkan masalah','Bermain puzzle dan permainan menyusun.']]},
-   'p-motorik':{ic:'🤸',c:'--p4',t:'Motorik & Jasmani',p:'Mengembangkan gerak kasar dan keterampilan tangan anak.',n:CONTOH,
-    i:[['🤸','Senam & gerak','Senam ceria dan permainan di luar ruangan.'],['✂️','Menggunting','Melatih otot halus jari dan koordinasi mata-tangan.'],['📿','Meronce','Menyusun manik-manik menjadi rangkaian.']]},
-   'p-seni':{ic:'🎨',c:'--p5',t:'Seni & Kreativitas',p:'Memberi ruang anak untuk berekspresi dan berkarya.',n:CONTOH,
-    i:[['🖍️','Menggambar & mewarnai','Mengekspresikan ide lewat warna dan garis.'],['🎵','Bernyanyi','Bernyanyi bersama dan mengenal irama.'],['♻️','Berkarya','Membuat karya dari bahan di sekitar.']]},
-   'p-sosial':{ic:'🤝',c:'--p6',t:'Sosial & Emosional',p:'Belajar bergaul, memahami perasaan, dan percaya diri.',n:CONTOH,
-    i:[['👫','Bekerja sama','Bermain dan menyelesaikan tugas bersama teman.'],['😊','Mengenal perasaan','Mengenali dan menyampaikan perasaan dengan baik.'],['🎤','Percaya diri','Berani tampil di depan teman.']]}
-  };
   var md=document.getElementById('md'),mdL=document.getElementById('mdL'),mdGo=document.getElementById('mdGo'),lastFocus=null;
   function openMd(k,from){
     var d=DET[k];if(!d)return;
@@ -839,6 +893,19 @@ html:is([data-theme="pelangi"],[data-theme="senja"],[data-theme="edu"],[data-the
     },{passive:true});
   }
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMd()});
+  }
+
+  var started=false;
+  function go(K){
+    if(started)return;started=true;
+    if(K&&typeof K==='object'){try{applyContent(K)}catch(e){if(window.console)console.warn('konten',e)}}
+    init(K&&typeof K==='object'?K:null);
+  }
+  var to=setTimeout(function(){go(null)},3500);
+  try{
+    fetch('data/konten.json?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+      .then(function(j){clearTimeout(to);go(j)}).catch(function(){clearTimeout(to);go(null)});
+  }catch(e){clearTimeout(to);go(null)}
 })();
 </script>
 </body>

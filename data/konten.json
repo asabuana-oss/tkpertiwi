@@ -1,0 +1,244 @@
+{
+ "versi": 1,
+ "umum": {
+  "alamat": "Jl. RA Kartini No. 2, Kadipaten, Kec. Bojonegoro, Kabupaten Bojonegoro, Jawa Timur 62111",
+  "wa": "12345678",
+  "waTeks": "Halo TK Pertiwi, saya ingin bertanya tentang pendaftaran.",
+  "jam": "[isi jam operasional sekolah]"
+ },
+ "beranda": {
+  "pill": "🏫 Taman Kanak-kanak · Bojonegoro",
+  "judul": "Tempat si kecil *tumbuh* & bermain",
+  "sub": "TK Pertiwi menemani anak belajar dengan gembira: mengenal huruf, angka, budi pekerti, dan percaya diri sejak dini."
+ },
+ "galeri": [
+  {
+   "src": "img/sekolah.jpg",
+   "cap": "Gedung sekolah · ilustrasi",
+   "alt": "Gedung TK Pertiwi",
+   "ph": 0
+  },
+  {
+   "src": "img/kelas.jpg",
+   "cap": "Ruang kelas · ilustrasi",
+   "alt": "Ruang kelas TK Pertiwi",
+   "ph": 1
+  },
+  {
+   "src": "img/bermain.jpg",
+   "cap": "Sarana bermain · ilustrasi",
+   "alt": "Sarana bermain TK Pertiwi",
+   "ph": 2
+  }
+ ],
+ "program": [
+  {
+   "ic": "🕌",
+   "t": "Nilai Agama & Moral",
+   "d": "Doa harian, adab, dan kebiasaan baik: jujur, berbagi, dan saling menghormati.",
+   "p": "Menanamkan kebiasaan baik sejak dini lewat pembiasaan sehari-hari.",
+   "items": [
+    [
+     "🙏",
+     "Doa harian",
+     "Berdoa sebelum dan sesudah kegiatan."
+    ],
+    [
+     "🤲",
+     "Adab sehari-hari",
+     "Salam, terima kasih, minta tolong, dan mengantre."
+    ],
+    [
+     "🌱",
+     "Kebiasaan baik",
+     "Jujur, berbagi, dan menjaga kebersihan."
+    ]
+   ]
+  },
+  {
+   "ic": "🔤",
+   "t": "Bahasa & Literasi",
+   "d": "Mengenal huruf, bercerita, dan menyukai buku melalui lagu dan permainan.",
+   "p": "Anak mengenal bahasa dan huruf dengan cara yang menyenangkan.",
+   "items": [
+    [
+     "📖",
+     "Bercerita",
+     "Mendengarkan dan menceritakan kembali cerita bergambar."
+    ],
+    [
+     "🔤",
+     "Mengenal huruf",
+     "Huruf dikenalkan lewat lagu dan permainan."
+    ],
+    [
+     "🗣️",
+     "Berani berbicara",
+     "Berlatih mengungkapkan ide dan perasaan."
+    ]
+   ]
+  },
+  {
+   "ic": "🔢",
+   "t": "Kognitif & Numerasi",
+   "d": "Berhitung, mengenal bentuk dan warna, serta memecahkan masalah sederhana.",
+   "p": "Melatih cara berpikir anak melalui benda dan permainan nyata.",
+   "items": [
+    [
+     "🔢",
+     "Berhitung",
+     "Menghitung benda di sekitar secara sederhana."
+    ],
+    [
+     "🔷",
+     "Bentuk & warna",
+     "Mengelompokkan benda menurut bentuk dan warna."
+    ],
+    [
+     "🧩",
+     "Memecahkan masalah",
+     "Bermain puzzle dan permainan menyusun."
+    ]
+   ]
+  },
+  {
+   "ic": "🤸",
+   "t": "Motorik & Jasmani",
+   "d": "Senam, permainan gerak, dan melatih otot halus lewat meronce dan menggunting.",
+   "p": "Mengembangkan gerak kasar dan keterampilan tangan anak.",
+   "items": [
+    [
+     "🤸",
+     "Senam & gerak",
+     "Senam ceria dan permainan di luar ruangan."
+    ],
+    [
+     "✂️",
+     "Menggunting",
+     "Melatih otot halus jari dan koordinasi mata-tangan."
+    ],
+    [
+     "📿",
+     "Meronce",
+     "Menyusun manik-manik menjadi rangkaian."
+    ]
+   ]
+  },
+  {
+   "ic": "🎨",
+   "t": "Seni & Kreativitas",
+   "d": "Menggambar, mewarnai, bernyanyi, dan berkarya dari bahan di sekitar.",
+   "p": "Memberi ruang anak untuk berekspresi dan berkarya.",
+   "items": [
+    [
+     "🖍️",
+     "Menggambar & mewarnai",
+     "Mengekspresikan ide lewat warna dan garis."
+    ],
+    [
+     "🎵",
+     "Bernyanyi",
+     "Bernyanyi bersama dan mengenal irama."
+    ],
+    [
+     "♻️",
+     "Berkarya",
+     "Membuat karya dari bahan di sekitar."
+    ]
+   ]
+  },
+  {
+   "ic": "🤝",
+   "t": "Sosial & Emosional",
+   "d": "Belajar bekerja sama, mengelola perasaan, dan percaya diri tampil di depan teman.",
+   "p": "Belajar bergaul, memahami perasaan, dan percaya diri.",
+   "items": [
+    [
+     "👫",
+     "Bekerja sama",
+     "Bermain dan menyelesaikan tugas bersama teman."
+    ],
+    [
+     "😊",
+     "Mengenal perasaan",
+     "Mengenali dan menyampaikan perasaan dengan baik."
+    ],
+    [
+     "🎤",
+     "Percaya diri",
+     "Berani tampil di depan teman."
+    ]
+   ]
+  }
+ ],
+ "kegiatan": [
+  {
+   "w": "Pagi",
+   "ic": "👋",
+   "t": "Menyambut & Berdoa",
+   "d": "Salam, doa, dan bernyanyi bersama."
+  },
+  {
+   "w": "Inti",
+   "ic": "🧠",
+   "t": "Belajar Bermain",
+   "d": "Sentra dan kegiatan tematik."
+  },
+  {
+   "w": "Istirahat",
+   "ic": "🍎",
+   "t": "Makan & Bermain",
+   "d": "Makan bekal dan bermain bebas."
+  },
+  {
+   "w": "Penutup",
+   "ic": "📖",
+   "t": "Bercerita & Pulang",
+   "d": "Refleksi, doa, dan salam pulang."
+  }
+ ],
+ "fasilitas": [
+  {
+   "ic": "🏫",
+   "t": "Ruang Kelas",
+   "d": "Ruang cerah dengan sudut belajar tematik."
+  },
+  {
+   "ic": "🎠",
+   "t": "Area Bermain",
+   "d": "Tempat bermain luar ruang untuk bergerak bebas."
+  },
+  {
+   "ic": "📚",
+   "t": "Pojok Baca",
+   "d": "Koleksi buku cerita bergambar."
+  },
+  {
+   "ic": "🧼",
+   "t": "Sanitasi Bersih",
+   "d": "Toilet dan tempat cuci tangan ramah anak."
+  }
+ ],
+ "daftar": [
+  {
+   "t": "Datang & Bertanya",
+   "d": "Kunjungi sekolah atau hubungi kami untuk informasi terbaru."
+  },
+  {
+   "t": "Lengkapi Berkas",
+   "d": "Siapkan dokumen anak sesuai persyaratan sekolah."
+  },
+  {
+   "t": "Isi Formulir",
+   "d": "Orang tua mengisi data pendaftaran peserta didik."
+  },
+  {
+   "t": "Mulai Belajar",
+   "d": "Anak mengenal kelas, guru, dan teman barunya."
+  }
+ ],
+ "tema": {
+  "aktif": "pelangi",
+  "tombol": true
+ }
+}

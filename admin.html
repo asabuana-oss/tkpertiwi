@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Admin TK Pertiwi</title>
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--b:#1b86d9;--bd:#0f5fae;--o:#e8590c;--ink:#14213d;--mu:#5a6785;--bg:#f1f6fd;--ln:#dbe5f3;--ok:#1a9c4b;--er:#c62828}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;padding-bottom:90px}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer}
+.btn{border:0;border-radius:10px;padding:10px 16px;font-weight:700;background:#fff;color:var(--ink);border:1.5px solid var(--ln)}
+.btn:hover{border-color:var(--b)}
+.btn.p{background:var(--o);border-color:var(--o);color:#fff}
+.btn.p:disabled{opacity:.45;cursor:not-allowed}
+.btn.s{padding:6px 10px;font-size:.85rem}
+.btn.d{color:var(--er)}
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.lbox{background:#fff;border-radius:20px;padding:30px 26px;max-width:440px;width:100%;box-shadow:0 20px 60px rgba(15,60,130,.18)}
+.lbox h1{font-size:1.4rem;margin:6px 0 4px}
+.lbox p{color:var(--mu);font-size:.93rem;margin-bottom:14px}
+.lbox input{width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid var(--ln);font:inherit;margin-bottom:12px}
+.lbox .btn{width:100%}
+.err{color:var(--er);font-size:.9rem;margin:-2px 0 10px}
+.logo{font-size:2rem}
+/* app */
+header.top{background:linear-gradient(135deg,#1e9be8,#2f6fd4);color:#fff;padding:14px clamp(14px,4vw,32px);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header.top h1{font-size:1.15rem;margin-right:auto}
+header.top .btn{background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.4);text-decoration:none;display:inline-block}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:12px clamp(14px,4vw,32px) 0;background:#fff;border-bottom:1.5px solid var(--ln)}
+nav.tabs button{border:0;background:none;padding:10px 14px;border-bottom:3px solid transparent;font-weight:700;color:var(--mu);white-space:nowrap}
+nav.tabs button.on{color:var(--b);border-color:var(--b)}
+main{max-width:860px;margin:0 auto;padding:22px clamp(14px,4vw,32px)}
+main h2{font-size:1.25rem;margin-bottom:4px}
+main .lead{color:var(--mu);margin-bottom:16px;font-size:.95rem}
+.card{background:#fff;border:1.5px solid var(--ln);border-radius:14px;padding:16px;margin-bottom:14px}
+.fld{margin-bottom:12px}
+.fld label{display:block;font-weight:700;font-size:.9rem;margin-bottom:4px}
+.fld input,.fld textarea,.fld select{width:100%;padding:10px 12px;border-radius:9px;border:1.5px solid var(--ln);font:inherit;background:#fff}
+.fld input:focus,.fld textarea:focus,.fld select:focus,.lbox input:focus{outline:3px solid #bcdcf8;border-color:var(--b)}
+.fld small{display:block;color:var(--mu);font-size:.8rem;margin-top:3px}
+.row2{display:grid;grid-template-columns:90px 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:90px 1fr 1fr;gap:10px}
+@media(max-width:560px){.row3{grid-template-columns:70px 1fr}.row3 .fld:last-child{grid-column:1/-1}}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+details.card>summary{cursor:pointer;font-weight:700;list-style:none;display:flex;gap:10px;align-items:center}
+details.card>summary::before{content:"▸";color:var(--mu)}
+details.card[open]>summary::before{content:"▾"}
+details.card>summary span.sub{font-weight:400;color:var(--mu);font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+details.card[open]>summary{margin-bottom:12px}
+.sub-h{font-weight:700;font-size:.9rem;margin:10px 0 6px}
+.mini{background:var(--bg);border-radius:10px;padding:10px;margin-bottom:8px}
+/* galeri */
+.ph{display:grid;grid-template-columns:150px 1fr;gap:14px}
+@media(max-width:560px){.ph{grid-template-columns:1fr}}
+.thumb{aspect-ratio:4/3;border-radius:10px;background:var(--bg) center/cover no-repeat;border:1.5px dashed var(--ln);display:grid;place-items:center;color:var(--mu);font-size:.82rem;text-align:center;padding:6px}
+.thumb.has{border-style:solid}
+.badge{display:inline-block;background:#fff3d6;color:#8a5a00;border-radius:99px;font-size:.75rem;padding:1px 9px;font-weight:700}
+/* bar simpan */
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1.5px solid var(--ln);padding:12px clamp(14px,4vw,32px);display:flex;gap:14px;align-items:center;justify-content:space-between;z-index:10;box-shadow:0 -8px 24px rgba(15,60,130,.08)}
+#status{font-size:.92rem;color:var(--mu)}
+#status.ok{color:var(--ok);font-weight:700}
+#status.bad{color:var(--er);font-weight:700}
+.note{background:#fff8e6;border:1.5px solid #f3dfa2;border-radius:10px;padding:10px 12px;font-size:.88rem;margin-bottom:14px}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <form class="lbox" id="lform" autocomplete="off">
+    <div class="logo">🌱</div>
+    <h1>Admin TK Pertiwi</h1>
+    <p>Tempel <b>token GitHub</b> Anda untuk masuk. Token disimpan di browser ini saja dan hanya dikirim ke GitHub.</p>
+    <input id="tok" type="password" placeholder="github_pat_..." aria-label="Token GitHub" autocomplete="off" spellcheck="false">
+    <div class="err" id="lerr" hidden></div>
+    <button class="btn p" id="lbtn" type="submit">Masuk</button>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header class="top">
+    <h1>🌱 Admin TK Pertiwi</h1>
+    <a class="btn" id="viewSite" href="index.html" target="_blank" rel="noopener">Buka website ↗</a>
+    <button class="btn" id="logout" type="button">Keluar</button>
+  </header>
+  <nav class="tabs" id="tabs"></nav>
+  <main id="panel"></main>
+  <div class="bar"><div id="status">Memuat…</div><button class="btn p" id="save" type="button" disabled>Simpan perubahan</button></div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var DEFAULT={
+ "versi": 1,
+ "umum": {
+  "alamat": "Jl. RA Kartini No. 2, Kadipaten, Kec. Bojonegoro, Kabupaten Bojonegoro, Jawa Timur 62111",
+  "wa": "12345678",
+  "waTeks": "Halo TK Pertiwi, saya ingin bertanya tentang pendaftaran.",
+  "jam": "[isi jam operasional sekolah]"
+ },
+ "beranda": {
+  "pill": "🏫 Taman Kanak-kanak · Bojonegoro",
+  "judul": "Tempat si kecil *tumbuh* & bermain",
+  "sub": "TK Pertiwi menemani anak belajar dengan gembira: mengenal huruf, angka, budi pekerti, dan percaya diri sejak dini."
+ },
+ "galeri": [
+  {
+   "src": "img/sekolah.jpg",
+   "cap": "Gedung sekolah · ilustrasi",
+   "alt": "Gedung TK Pertiwi",
+   "ph": 0
+  },
+  {
+   "src": "img/kelas.jpg",
+   "cap": "Ruang kelas · ilustrasi",
+   "alt": "Ruang kelas TK Pertiwi",
+   "ph": 1
+  },
+  {
+   "src": "img/bermain.jpg",
+   "cap": "Sarana bermain · ilustrasi",
+   "alt": "Sarana bermain TK Pertiwi",
+   "ph": 2
+  }
+ ],
+ "program": [
+  {
+   "ic": "🕌",
+   "t": "Nilai Agama & Moral",
+   "d": "Doa harian, adab, dan kebiasaan baik: jujur, berbagi, dan saling menghormati.",
+   "p": "Menanamkan kebiasaan baik sejak dini lewat pembiasaan sehari-hari.",
+   "items": [
+    [
+     "🙏",
+     "Doa harian",
+     "Berdoa sebelum dan sesudah kegiatan."
+    ],
+    [
+     "🤲",
+     "Adab sehari-hari",
+     "Salam, terima kasih, minta tolong, dan mengantre."
+    ],
+    [
+     "🌱",
+     "Kebiasaan baik",
+     "Jujur, berbagi, dan menjaga kebersihan."
+    ]
+   ]
+  },
+  {
+   "ic": "🔤",
+   "t": "Bahasa & Literasi",
+   "d": "Mengenal huruf, bercerita, dan menyukai buku melalui lagu dan permainan.",
+   "p": "Anak mengenal bahasa dan huruf dengan cara yang menyenangkan.",
+   "items": [
+    [
+     "📖",
+     "Bercerita",
+     "Mendengarkan dan menceritakan kembali cerita bergambar."
+    ],
+    [
+     "🔤",
+     "Mengenal huruf",
+     "Huruf dikenalkan lewat lagu dan permainan."
+    ],
+    [
+     "🗣️",
+     "Berani berbicara",
+     "Berlatih mengungkapkan ide dan perasaan."
+    ]
+   ]
+  },
+  {
+   "ic": "🔢",
+   "t": "Kognitif & Numerasi",
+   "d": "Berhitung, mengenal bentuk dan warna, serta memecahkan masalah sederhana.",
+   "p": "Melatih cara berpikir anak melalui benda dan permainan nyata.",
+   "items": [
+    [
+     "🔢",
+     "Berhitung",
+     "Menghitung benda di sekitar secara sederhana."
+    ],
+    [
+     "🔷",
+     "Bentuk & warna",
+     "Mengelompokkan benda menurut bentuk dan warna."
+    ],
+    [
+     "🧩",
+     "Memecahkan masalah",
+     "Bermain puzzle dan permainan menyusun."
+    ]
+   ]
+  },
+  {
+   "ic": "🤸",
+   "t": "Motorik & Jasmani",
+   "d": "Senam, permainan gerak, dan melatih otot halus lewat meronce dan menggunting.",
+   "p": "Mengembangkan gerak kasar dan keterampilan tangan anak.",
+   "items": [
+    [
+     "🤸",
+     "Senam & gerak",
+     "Senam ceria dan permainan di luar ruangan."
+    ],
+    [
+     "✂️",
+     "Menggunting",
+     "Melatih otot halus jari dan koordinasi mata-tangan."
+    ],
+    [
+     "📿",
+     "Meronce",
+     "Menyusun manik-manik menjadi rangkaian."
+    ]
+   ]
+  },
+  {
+   "ic": "🎨",
+   "t": "Seni & Kreativitas",
+   "d": "Menggambar, mewarnai, bernyanyi, dan berkarya dari bahan di sekitar.",
+   "p": "Memberi ruang anak untuk berekspresi dan berkarya.",
+   "items": [
+    [
+     "🖍️",
+     "Menggambar & mewarnai",
+     "Mengekspresikan ide lewat warna dan garis."
+    ],
+    [
+     "🎵",
+     "Bernyanyi",
+     "Bernyanyi bersama dan mengenal irama."
+    ],
+    [
+     "♻️",
+     "Berkarya",
+     "Membuat karya dari bahan di sekitar."
+    ]
+   ]
+  },
+  {
+   "ic": "🤝",
+   "t": "Sosial & Emosional",
+   "d": "Belajar bekerja sama, mengelola perasaan, dan percaya diri tampil di depan teman.",
+   "p": "Belajar bergaul, memahami perasaan, dan percaya diri.",
+   "items": [
+    [
+     "👫",
+     "Bekerja sama",
+     "Bermain dan menyelesaikan tugas bersama teman."
+    ],
+    [
+     "😊",
+     "Mengenal perasaan",
+     "Mengenali dan menyampaikan perasaan dengan baik."
+    ],
+    [
+     "🎤",
+     "Percaya diri",
+     "Berani tampil di depan teman."
+    ]
+   ]
+  }
+ ],
+ "kegiatan": [
+  {
+   "w": "Pagi",
+   "ic": "👋",
+   "t": "Menyambut & Berdoa",
+   "d": "Salam, doa, dan bernyanyi bersama."
+  },
+  {
+   "w": "Inti",
+   "ic": "🧠",
+   "t": "Belajar Bermain",
+   "d": "Sentra dan kegiatan tematik."
+  },
+  {
+   "w": "Istirahat",
+   "ic": "🍎",
+   "t": "Makan & Bermain",
+   "d": "Makan bekal dan bermain bebas."
+  },
+  {
+   "w": "Penutup",
+   "ic": "📖",
+   "t": "Bercerita & Pulang",
+   "d": "Refleksi, doa, dan salam pulang."
+  }
+ ],
+ "fasilitas": [
+  {
+   "ic": "🏫",
+   "t": "Ruang Kelas",
+   "d": "Ruang cerah dengan sudut belajar tematik."
+  },
+  {
+   "ic": "🎠",
+   "t": "Area Bermain",
+   "d": "Tempat bermain luar ruang untuk bergerak bebas."
+  },
+  {
+   "ic": "📚",
+   "t": "Pojok Baca",
+   "d": "Koleksi buku cerita bergambar."
+  },
+  {
+   "ic": "🧼",
+   "t": "Sanitasi Bersih",
+   "d": "Toilet dan tempat cuci tangan ramah anak."
+  }
+ ],
+ "daftar": [
+  {
+   "t": "Datang & Bertanya",
+   "d": "Kunjungi sekolah atau hubungi kami untuk informasi terbaru."
+  },
+  {
+   "t": "Lengkapi Berkas",
+   "d": "Siapkan dokumen anak sesuai persyaratan sekolah."
+  },
+  {
+   "t": "Isi Formulir",
+   "d": "Orang tua mengisi data pendaftaran peserta didik."
+  },
+  {
+   "t": "Mulai Belajar",
+   "d": "Anak mengenal kelas, guru, dan teman barunya."
+  }
+ ],
+ "tema": {
+  "aktif": "pelangi",
+  "tombol": true
+ }
+};
+var OWNER='asabuana-oss',REPO='tkpertiwi';
+if(/\.github\.io$/.test(location.hostname)){OWNER=location.hostname.split('.')[0];var seg=location.pathname.split('/')[1];if(seg&&!/\.html$/.test(seg))REPO=seg}
+var KEY='tkp-admin-token',TOKEN='',BRANCH='main',SHA=null;
+var S=null,LOADED=null,P={},dirty=false,tab='umum',uid=0;
+var $=function(i){return document.getElementById(i)};
+var clone=function(o){return JSON.parse(JSON.stringify(o))};
+
+function h(tag,a){
+  var e=document.createElement(tag),c=[].slice.call(arguments,2);
+  if(a)Object.keys(a).forEach(function(k){var v=a[k];
+    if(k==='class')e.className=v;
+    else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),v);
+    else if(v===true)e.setAttribute(k,'');
+    else if(v!==false&&v!=null)e.setAttribute(k,v)});
+  (function add(list){list.forEach(function(x){if(x==null||x===false)return;if(Array.isArray(x))return add(x);e.appendChild(x.nodeType?x:document.createTextNode(String(x)))})})(c);
+  return e;
+}
+function gh(method,path,body){
+  return fetch('https://api.github.com'+path,{method:method,cache:'no-store',
+    headers:{'Accept':'application/vnd.github+json','Authorization':'Bearer '+TOKEN,'X-GitHub-Api-Version':'2022-11-28'},
+    body:body?JSON.stringify(body):undefined}).then(function(r){
+      if(r.status===204)return null;
+      return r.json().catch(function(){return {}}).then(function(j){
+        if(!r.ok){var e=new Error(j.message||('HTTP '+r.status));e.status=r.status;throw e}
+        return j});
+    });
+}
+var enc=function(s){return btoa(unescape(encodeURIComponent(s)))};
+var dec=function(b){return decodeURIComponent(escape(atob(String(b).replace(/\s/g,''))))};
+
+/* ---------- login ---------- */
+function showLoginErr(m){var e=$('lerr');e.textContent=m;e.hidden=!m}
+function connect(tok,silent){
+  TOKEN=tok;
+  return gh('GET','/repos/'+OWNER+'/'+REPO).then(function(r){
+    if(!r.permissions||!r.permissions.push)throw Object.assign(new Error('ro'),{status:'ro'});
+    BRANCH=r.default_branch||'main';
+    return gh('GET','/repos/'+OWNER+'/'+REPO+'/contents/data/konten.json?ref='+encodeURIComponent(BRANCH)).then(function(f){
+      SHA=f.sha;return JSON.parse(dec(f.content));
+    },function(e){if(e.status===404){SHA=null;return clone(DEFAULT)}throw e});
+  }).then(function(data){
+    try{localStorage.setItem(KEY,tok)}catch(e){}
+    start(data);
+  }).catch(function(e){
+    TOKEN='';
+    var m=e.status===401?'Token salah atau sudah kedaluwarsa. Buat token baru di GitHub.'
+      :e.status===404?'Repo "'+OWNER+'/'+REPO+'" tidak ditemukan, atau token ini tidak punya akses ke repo tersebut.'
+      :e.status==='ro'?'Token hanya bisa membaca. Ubah izin "Contents" menjadi "Read and write".'
+      :e.status===403?'Akses ditolak GitHub: '+e.message
+      :'Tidak bisa menghubungi GitHub: '+e.message;
+    if(silent){try{localStorage.removeItem(KEY)}catch(x){}}
+    showLoginErr(m);$('login').hidden=false;$('app').hidden=true;
+  });
+}
+$('lform').addEventListener('submit',function(ev){
+  ev.preventDefault();var t=$('tok').value.trim();if(!t){showLoginErr('Tempel token dulu.');return}
+  showLoginErr('');$('lbtn').disabled=true;$('lbtn').textContent='Memeriksa…';
+  connect(t,false).then(function(){$('lbtn').disabled=false;$('lbtn').textContent='Masuk'});
+});
+$('logout').addEventListener('click',function(){
+  if(dirty&&!confirm('Ada perubahan yang belum disimpan. Tetap keluar?'))return;
+  try{localStorage.removeItem(KEY)}catch(e){}
+  dirty=false;TOKEN='';location.reload();
+});
+
+/* ---------- state ---------- */
+function start(data){
+  S=data;LOADED=clone(data);P={};dirty=false;
+  ['umum','beranda','tema'].forEach(function(k){S[k]=Object.assign({},clone(DEFAULT)[k],S[k]||{})});
+  ['galeri','program','kegiatan','fasilitas','daftar'].forEach(function(k){if(!Array.isArray(S[k]))S[k]=clone(DEFAULT[k])});
+  $('login').hidden=true;$('app').hidden=false;$('tok').value='';
+  buildTabs();show(tab);setStatus('Siap. Belum ada perubahan.');updBar();
+}
+function touch(){dirty=true;updBar();setStatus('Ada perubahan yang belum disimpan.')}
+function updBar(){$('save').disabled=!dirty}
+function setStatus(m,c){var s=$('status');s.textContent=m;s.className=c||''}
+window.addEventListener('beforeunload',function(e){if(dirty){e.preventDefault();e.returnValue=''}});
+
+/* ---------- komponen form ---------- */
+function F(label,get,set,o){
+  o=o||{};var id='f'+(++uid);
+  var inp=o.area?h('textarea',{id:id,rows:o.rows||3,maxlength:o.max||600}):h('input',{id:id,type:'text',maxlength:o.max||300,placeholder:o.ph||''});
+  inp.value=get()==null?'':get();
+  inp.addEventListener('input',function(){set(inp.value);touch()});
+  return h('div',{class:'fld'},h('label',{for:id},label),inp,o.hint?h('small',null,o.hint):null);
+}
+function tools(arr,i,rer,extra){
+  return h('div',{class:'tools'},
+    h('button',{class:'btn s',type:'button',disabled:i===0,onclick:function(){var t=arr[i];arr[i]=arr[i-1];arr[i-1]=t;touch();rer()}},'↑ Naik'),
+    h('button',{class:'btn s',type:'button',disabled:i===arr.length-1,onclick:function(){var t=arr[i];arr[i]=arr[i+1];arr[i+1]=t;touch();rer()}},'↓ Turun'),
+    extra,
+    h('button',{class:'btn s d',type:'button',onclick:function(){if(confirm('Hapus item ini?')){arr.splice(i,1);touch();rer()}}},'Hapus'));
+}
+function addBtn(label,fn){return h('button',{class:'btn',type:'button',onclick:fn},'+ '+label)}
+function head(t,l){return [h('h2',null,t),h('p',{class:'lead'},l)]}
+
+/* ---------- tab ---------- */
+var TABS=[['umum','Umum'],['beranda','Beranda'],['galeri','Foto galeri'],['program','Program'],['kegiatan','Kegiatan'],['fasilitas','Fasilitas'],['daftar','Pendaftaran'],['tema','Tema'],['cadangan','Cadangan']];
+function buildTabs(){
+  var n=$('tabs');n.textContent='';
+  TABS.forEach(function(t){n.appendChild(h('button',{type:'button','data-tab':t[0],class:t[0]===tab?'on':'',onclick:function(){show(t[0])}},t[1]))});
+}
+function show(t){
+  tab=t;[].forEach.call($('tabs').children,function(b){b.className=b.getAttribute('data-tab')===t?'on':''});
+  var p=$('panel');p.textContent='';p.appendChild(R[t]());window.scrollTo(0,0);
+}
+var R={};
+function rer(){var y=window.scrollY;show(tab);window.scrollTo(0,y)}
+
+R.umum=function(){var u=S.umum;return h('div',null,head('Umum','Informasi kontak yang tampil di bagian Kontak website.'),
+  h('div',{class:'card'},
+    F('Alamat',function(){return u.alamat},function(v){u.alamat=v},{area:true}),
+    F('Nomor WhatsApp',function(){return u.wa},function(v){u.wa=v},{ph:'6281234567890',hint:'Format internasional tanpa + dan spasi, contoh 6281234567890. Awalan 0 otomatis diubah jadi 62.'}),
+    F('Pesan awal WhatsApp',function(){return u.waTeks},function(v){u.waTeks=v},{area:true,rows:2,hint:'Teks yang sudah terisi saat pengunjung membuka chat.'}),
+    F('Jam layanan',function(){return u.jam},function(v){u.jam=v},{hint:'Contoh: Senin–Jumat, 07.00–12.00 WIB'})))};
+
+R.beranda=function(){var b=S.beranda;return h('div',null,head('Beranda','Teks utama di bagian paling atas website.'),
+  h('div',{class:'card'},
+    F('Label kecil di atas judul',function(){return b.pill},function(v){b.pill=v}),
+    F('Judul besar',function(){return b.judul},function(v){b.judul=v},{hint:'Beri tanda bintang pada kata yang ingin berwarna, contoh: Tempat si kecil *tumbuh* & bermain'}),
+    F('Kalimat pengantar',function(){return b.sub},function(v){b.sub=v},{area:true})))};
+
+/* galeri */
+function pickPhoto(item,after){
+  var inp=h('input',{type:'file',accept:'image/*'});
+  inp.addEventListener('change',function(){
+    var f=inp.files&&inp.files[0];if(!f)return;
+    setStatus('Mengecilkan foto…');
+    shrink(f).then(function(r){
+      var old=item.src;if(old&&P[old]){URL.revokeObjectURL(P[old].url);delete P[old]}
+      var path='img/foto-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6)+'.jpg';
+      P[path]=r;item.src=path;touch();after()
+    }).catch(function(e){setStatus('Foto gagal diproses: '+e.message,'bad')});
+  });
+  inp.click();
+}
+function shrink(file){
+  return new Promise(function(res,rej){
+    var url=URL.createObjectURL(file),img=new Image();
+    img.onload=function(){
+      var w=img.naturalWidth,hh=img.naturalHeight,sc=Math.min(1,1600/Math.max(w,hh));w=Math.round(w*sc);hh=Math.round(hh*sc);
+      var c=document.createElement('canvas');c.width=w;c.height=hh;var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,hh);x.drawImage(img,0,0,w,hh);
+      c.toBlob(function(b){URL.revokeObjectURL(url);if(!b)return rej(new Error('gagal membuat gambar'));
+        var fr=new FileReader();fr.onload=function(){res({blob:b,b64:String(fr.result).split(',')[1],url:URL.createObjectURL(b),kb:Math.round(b.size/1024)})};fr.readAsDataURL(b)},'image/jpeg',.85);
+    };
+    img.onerror=function(){URL.revokeObjectURL(url);rej(new Error('berkas bukan gambar yang valid'))};
+    img.src=url;
+  });
+}
+R.galeri=function(){
+  var L=S.galeri;
+  var box=h('div',null,head('Foto galeri','Tambah, ganti, atau hapus foto. Foto otomatis dikecilkan (maks. 1600 px) sebelum dikirim.'));
+  if(!L.length)box.appendChild(h('div',{class:'note'},'Belum ada foto. Website akan memakai ilustrasi bawaan.'));
+  L.forEach(function(it,i){
+    var has=it.src&&(P[it.src]||true);
+    var th=h('div',{class:'thumb'},'Belum ada foto (website memakai ilustrasi)');
+    if(it.src){var im=new Image();im.onload=function(){th.style.backgroundImage='url("'+im.src+'")';th.textContent='';th.className='thumb has'};im.src=P[it.src]?P[it.src].url:it.src}
+    box.appendChild(h('div',{class:'card'},h('div',{class:'ph'},
+      h('div',null,th,P[it.src]?h('div',{style:'margin-top:6px'},h('span',{class:'badge'},'Baru, belum disimpan · '+P[it.src].kb+' KB')):null),
+      h('div',null,
+        F('Keterangan foto',function(){return it.cap},function(v){it.cap=v},{max:120}),
+        F('Deskripsi singkat (untuk pembaca layar)',function(){return it.alt},function(v){it.alt=v},{max:160}),
+        tools(L,i,rer,h('button',{class:'btn s',type:'button',onclick:function(){pickPhoto(it,rer)}},it.src?'Ganti foto':'Pilih foto'))))));
+  });
+  if(L.length<12)box.appendChild(addBtn('Tambah foto',function(){var it={src:'',cap:'',alt:'',ph:L.length%3};L.push(it);touch();rer();pickPhoto(it,rer)}));
+  box.appendChild(h('p',{class:'lead',style:'margin-top:10px'},'Catatan: pada keterangan foto bawaan ada kata "ilustrasi". Hapus kata itu setelah memakai foto asli.'));
+  return box;
+};
+
+/* program */
+R.program=function(){
+  var A=S.program,box=h('div',null,head('Program belajar','Setiap program tampil sebagai kartu. Saat diklik pengunjung, muncul penjabaran berisi daftar rinci.'));
+  A.forEach(function(p,i){
+    p.items=p.items||[];
+    var d=h('details',{class:'card'},h('summary',null,(p.ic||'⭐')+' '+(p.t||'(tanpa judul)'),h('span',{class:'sub'},p.d||'')),
+      h('div',{class:'row2'},F('Emoji',function(){return p.ic},function(v){p.ic=v},{max:8}),F('Judul',function(){return p.t},function(v){p.t=v},{max:80})),
+      F('Deskripsi singkat (di kartu)',function(){return p.d},function(v){p.d=v},{area:true,rows:2}),
+      F('Pengantar penjabaran',function(){return p.p},function(v){p.p=v},{area:true,rows:2}),
+      h('div',{class:'sub-h'},'Daftar rinci (muncul saat kartu diklik)'));
+    p.items.forEach(function(r,j){
+      d.appendChild(h('div',{class:'mini'},h('div',{class:'row3'},
+        F('Emoji',function(){return r[0]},function(v){r[0]=v},{max:8}),
+        F('Judul',function(){return r[1]},function(v){r[1]=v},{max:80}),
+        F('Isi',function(){return r[2]},function(v){r[2]=v},{max:200})),
+        h('div',{class:'tools'},h('button',{class:'btn s d',type:'button',onclick:function(){p.items.splice(j,1);touch();rer()}},'Hapus baris'))));
+    });
+    d.appendChild(h('div',{class:'tools'},h('button',{class:'btn s',type:'button',onclick:function(){p.items.push(['⭐','','']);touch();rer();}},'+ Tambah baris rinci')));
+    d.appendChild(tools(A,i,rer));
+    box.appendChild(d);
+  });
+  box.appendChild(addBtn('Tambah program',function(){A.push({ic:'⭐',t:'Program baru',d:'',p:'',items:[]});touch();rer()}));
+  return box;
+};
+function simpleList(title,lead,key,fields,blank){
+  return function(){
+    var A=S[key],box=h('div',null,head(title,lead));
+    A.forEach(function(it,i){
+      box.appendChild(h('div',{class:'card'},
+        fields.map(function(f){return F(f[1],function(){return it[f[0]]},function(v){it[f[0]]=v},{area:f[2],rows:2,max:f[3]||160})}),
+        tools(A,i,rer)));
+    });
+    box.appendChild(addBtn('Tambah',function(){A.push(clone(blank));touch();rer()}));
+    return box;
+  };
+}
+R.kegiatan=simpleList('Kegiatan harian','Alur satu hari di sekolah.','kegiatan',[['w','Waktu (Pagi, Inti, …)'],['ic','Emoji'],['t','Judul'],['d','Keterangan',true]],{w:'',ic:'⭐',t:'',d:''});
+R.fasilitas=simpleList('Fasilitas','Daftar fasilitas sekolah.','fasilitas',[['ic','Emoji'],['t','Nama fasilitas'],['d','Keterangan',true]],{ic:'⭐',t:'',d:''});
+R.daftar=simpleList('Pendaftaran','Langkah-langkah mendaftar (ditampilkan berurutan 1, 2, 3, …).','daftar',[['t','Judul langkah'],['d','Keterangan',true]],{t:'',d:''});
+
+R.tema=function(){
+  var T=S.tema,id='f'+(++uid),sel=h('select',{id:id}),names=[['pelangi','Ceria Pelangi'],['senja','Langit Senja'],['elegan','Elegan Profesional'],['edu','Edu Modern'],['portal','Portal Edukasi'],['resmi','Resmi Institusi']];
+  names.forEach(function(n){sel.appendChild(h('option',{value:n[0]},n[1]))});sel.value=T.aktif||'pelangi';
+  sel.addEventListener('change',function(){T.aktif=sel.value;touch()});
+  var cb=h('input',{type:'checkbox',id:'cb'+id});cb.checked=T.tombol!==false;
+  cb.addEventListener('change',function(){T.tombol=cb.checked;touch()});
+  return h('div',null,head('Tema','Pilih tampilan website untuk semua pengunjung.'),
+    h('div',{class:'card'},h('div',{class:'fld'},h('label',{for:id},'Tema utama'),sel),
+      h('div',{class:'fld'},h('label',null,cb,' Tampilkan tombol "🎨 Tema" untuk pengunjung'),
+        h('small',null,'Jika dimatikan, semua pengunjung selalu melihat tema utama di atas dan tombol pemilih tema disembunyikan.'))))};
+
+R.cadangan=function(){
+  return h('div',null,head('Cadangan','Simpan salinan isi website, atau kembalikan ke isi bawaan.'),
+    h('div',{class:'card'},h('div',{class:'tools'},
+      h('button',{class:'btn',type:'button',onclick:function(){
+        var a=h('a',{href:URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'})),download:'konten-tk-pertiwi.json'});document.body.appendChild(a);a.click();a.remove();
+      }},'⬇ Unduh cadangan (konten.json)'),
+      h('button',{class:'btn d',type:'button',onclick:function(){
+        if(!confirm('Kembalikan semua isi ke bawaan? Perubahan baru berlaku setelah Anda menekan "Simpan perubahan".'))return;
+        S=clone(DEFAULT);P={};touch();show('cadangan')}},'↺ Kembalikan ke isi bawaan')),
+      h('p',{class:'lead',style:'margin-top:12px'},'Riwayat setiap perubahan juga tersimpan otomatis di GitHub (menu Commits pada repo).')));
+};
+
+/* ---------- simpan ---------- */
+function digits(v){return String(v||'').replace(/\D/g,'')}
+$('save').addEventListener('click',function(){
+  var w=digits(S.umum.wa);
+  if(w.length<10&&!confirm('Nomor WhatsApp tampak belum lengkap ("'+(S.umum.wa||'kosong')+'"). Tetap simpan?'))return;
+  $('save').disabled=true;
+  var used={};S.galeri.forEach(function(g){if(g.src)used[g.src]=1});
+  var ups=Object.keys(P).filter(function(k){return used[k]});
+  var old=(LOADED.galeri||[]).map(function(g){return g.src}).filter(function(s){return s&&s.indexOf('img/foto-')===0&&!used[s]});
+  var step=0,total=ups.length+old.length+1;
+  function prog(t){setStatus(t+' ('+(++step)+'/'+total+')')}
+  var chain=Promise.resolve();
+  ups.forEach(function(p){chain=chain.then(function(){prog('Mengunggah foto');
+    return gh('PUT','/repos/'+OWNER+'/'+REPO+'/contents/'+p,{message:'Admin: unggah foto',content:P[p].b64,branch:BRANCH})})});
+  chain=chain.then(function(){
+    var json=JSON.stringify(S,null,1)+'\n';prog('Menyimpan konten');
+    var body={message:'Admin: perbarui konten',content:enc(json),branch:BRANCH};if(SHA)body.sha=SHA;
+    return gh('PUT','/repos/'+OWNER+'/'+REPO+'/contents/data/konten.json',body).then(function(r){SHA=r.content.sha});
+  });
+  old.forEach(function(p){chain=chain.then(function(){
+    return gh('GET','/repos/'+OWNER+'/'+REPO+'/contents/'+p+'?ref='+encodeURIComponent(BRANCH)).then(function(f){
+      return gh('DELETE','/repos/'+OWNER+'/'+REPO+'/contents/'+p,{message:'Admin: hapus foto lama',sha:f.sha,branch:BRANCH})}).catch(function(){})})});
+  chain.then(function(){
+    LOADED=clone(S);ups.forEach(function(p){if(P[p])URL.revokeObjectURL(P[p].url);delete P[p]});
+    S.galeri.forEach(function(g){});dirty=false;updBar();rer();
+    setStatus('Tersimpan ✓ Website akan diperbarui sekitar 1 menit. Muat ulang website dengan Ctrl+F5.','ok');
+  }).catch(function(e){
+    $('save').disabled=false;
+    setStatus(e.status===409||e.status===422?'Gagal: isi di GitHub sudah berubah (mungkin disimpan dari tempat lain). Muat ulang halaman ini lalu ulangi.':'Gagal menyimpan: '+e.message,'bad');
+  });
+});
+
+/* ---------- mulai ---------- */
+var saved=null;try{saved=localStorage.getItem(KEY)}catch(e){}
+if(saved){$('login').hidden=true;setStatus('Menghubungkan…');connect(saved,true)}
+})();
+</script>
+</body>
+</html>
